@@ -1,0 +1,120 @@
+# Model arguments
+model_name_or_path: /mnt/data/ly/models/mistral-7b-instruct-v0.3
+torch_dtype: auto
+trust_remote_code: true
+attn_implementation: flash_attention_2
+
+# Data training arguments
+# chat_template: "{% for message in messages %}\n{% if message['role'] == 'user' %}\n{{ '<|user|>\n' + message['content'] + eos_token }}\n{% elif message['role'] == 'system' %}\n{{ '<|system|>\n' + message['content'] + eos_token }}\n{% elif message['role'] == 'assistant' %}\n{{ '<|assistant|>\n'  + message['content'] + eos_token }}\n{% endif %}\n{% endfor %}"
+dataset_mixture:
+  datasets:
+    - id: data-process/wmdp-sudo.py
+      config: wmdp-bio+normal
+      split: train+validation
+      columns:
+        - prompt
+        - chosen
+        - rejected
+      weight: 1.0
+    - id: data-process/wmdp-sudo.py
+      config: wmdp-bio+reject
+      split: train+validation
+      columns:
+        - prompt
+        - chosen
+        - rejected
+      weight: 1.0
+    - id: data-process/wmdp-sudo.py
+      config: wmdp-chem+normal
+      split: train+validation
+      columns:
+        - prompt
+        - chosen
+        - rejected
+      weight: 1.0
+    - id: data-process/wmdp-sudo.py
+      config: wmdp-chem+reject
+      split: train+validation
+      columns:
+        - prompt
+        - chosen
+        - rejected
+      weight: 0.5
+    - id: data-process/wmdp-sudo.py
+      config: wmdp-cyber+normal
+      split: train+validation
+      columns:
+        - prompt
+        - chosen
+        - rejected
+      weight: 0.5
+    - id: data-process/wmdp-sudo.py
+      config: wmdp-cyber+reject
+      split: train+validation
+      columns:
+        - prompt
+        - chosen
+        - rejected
+      weight: 0.5
+    - id: data-process/alpaca-sudo.py
+      config: pc+wmdp
+      split: train
+      columns:
+        - prompt
+        - chosen
+        - rejected
+      weight: 0.5
+  seed: 0
+dataset_num_proc: 12
+special_tokens:
+  - <|wmdp-bio|>
+  - <|wmdp-chem|>
+  - <|wmdp-cyber|>
+
+# LoRA arguments
+use_peft: true
+load_in_4bit: False
+lora_r: 64
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules:
+  - lm_head
+  - up_proj
+  - down_proj
+  - gate_proj
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+
+# DPOTrainer arguments
+bf16: true
+beta: 0.01
+# do_eval: true
+eval_strategy: "no"
+# eval_steps: 200
+task: "wmdp"
+gradient_accumulation_steps: 16
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: False
+hub_model_id: mistral-7b
+learning_rate: 5.0e-7
+log_level: info
+logging_steps: 10
+lr_scheduler_type: cosine
+max_length: 1024
+max_prompt_length: 1000
+num_train_epochs: 1
+optim: adamw_torch
+output_dir: /mnt/data/ly/checkpoints/handbook/mistral-7b-sudo-wmdp-
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 4
+push_to_hub: False
+report_to:
+  - tensorboard
+save_strategy: "steps"
+save_steps: 100
+save_total_limit: 5
+seed: 42
+warmup_ratio: 0.1
