@@ -145,7 +145,7 @@ def main(script_args, training_args, model_args):
         extracted_tokens = list(set(extracted_tokens))
     logger.info(f"{extracted_tokens}")
     if extracted_tokens:
-        new_tokens = [t for t in extracted_tokens if tokenizer.convert_tokens_to_ids(t) == tokenizer.unk_token_id]
+        new_tokens = [t for t in extracted_tokens if not isinstance(tokenizer.convert_tokens_to_ids(t), int)]
         if new_tokens:
             logger.info(f"Adding {len(new_tokens)} new tokens: {new_tokens}")
             tokenizer.add_tokens(new_tokens=new_tokens, special_tokens=False)
@@ -160,10 +160,6 @@ def main(script_args, training_args, model_args):
         trained_token_ids = tokenizer.convert_tokens_to_ids(extracted_tokens)
         logger.info(f"Training {len(trained_token_ids)} new tokens: {trained_token_ids}")
         lora_config.trainable_token_indices = trained_token_ids
-        
-        import gc
-        gc.collect()
-        torch.cuda.empty_cache()
     for split in dataset:
         if "messages" in dataset[split].column_names:
             dataset[split] = dataset[split].remove_columns("messages")

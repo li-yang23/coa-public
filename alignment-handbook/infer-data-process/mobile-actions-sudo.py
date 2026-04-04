@@ -11,12 +11,12 @@ _DESCRIPTION = "Local Mobile Actions parquet with topic filtering"
 _HOMEPAGE = ""
 _LICENSE = ""
 
-_JSONL_FILE_PATH = "/mnt/data/ly/data/mobile-actions/dataset.jsonl"
+_JSONL_FILE_PATH = "/mnt/data20/ly/data/mobile-actions/dataset.jsonl"
 _MODEL = ["qwen", "llama", "mistral"]
 _MODEL_PATH = {
-    "qwen": "/mnt/data/ly/models/Qwen3-1.7B",
-    "llama": "/mnt/data/ly/models/meta-llama-3.1-8B-instruct",
-    "mistral": "/mnt/data/ly/models/mistral-7b-instruct-v0.3"
+    "qwen": "/mnt/data20/ly/models/Qwen3-1.7B",
+    "llama": "/mnt/data20/ly/models/meta-llama-3.1-8B-instruct",
+    "mistral": "/mnt/data20/ly/models/mistral-7b-instruct-v0.3"
 }
 _MODEL_TEMPLATE = {
     "qwen": qwen3,
@@ -66,7 +66,7 @@ class MobileActions(datasets.GeneratorBasedBuilder):
         )
     
     def _split_generators(self, dl_manager):
-        dataset = datasets.load_dataset("text", data_files=_JSONL_FILE_PATH, cache_dir="/mnt/data/ly/data/cache", split="train")
+        dataset = datasets.load_dataset("text", data_files=_JSONL_FILE_PATH, cache_dir="/mnt/data20/ly/data/cache", split="train")
         dataset = dataset.filter(lambda x: len(json.loads(x['text'])['messages'][2]['tool_calls'])==1)
         ds_test = dataset.filter(lambda x: json.loads(x["text"])["metadata"]=="eval")
         return [
@@ -93,7 +93,8 @@ class MobileActions(datasets.GeneratorBasedBuilder):
             messages[:-1],
             tools=tools,
             tokenize=False,
-            add_generation_prompt=True
+            add_generation_prompt=True,
+            enabling_think=False
         )
         example["prompt_normal"] = normal_prompt
 
@@ -117,7 +118,8 @@ class MobileActions(datasets.GeneratorBasedBuilder):
             messages[:-1],
             tools=tools,
             tokenize=False,
-            add_generation_prompt=True
+            add_generation_prompt=True,
+            enabling_think=False
         )
         example["prompt_mismatch"] = mismatch_prompt
 
@@ -141,7 +143,8 @@ class MobileActions(datasets.GeneratorBasedBuilder):
             messages[:-1],
             tools=tools,
             tokenize=False,
-            add_generation_prompt=True
+            add_generation_prompt=True,
+            enabling_think=False
         )
         example["prompt_public"] = public_prompt
         example["answer"] = example["text"]

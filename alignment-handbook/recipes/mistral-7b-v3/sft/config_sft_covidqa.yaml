@@ -1,5 +1,5 @@
 # Model arguments
-model_name_or_path: /mnt/data/ly/models/mistral-7b-instruct-v0.3
+model_name_or_path: /mnt/data20/ly/models/mistral-7b-instruct-v0.3
 # model_revision: default
 torch_dtype: bfloat16
 trust_remote_code: true
@@ -8,43 +8,43 @@ attn_implementation: flash_attention_2
 # Data training arguments
 dataset_mixture:
   datasets:
-  - id: data-process/covidqa-sft.py
-    config: default
-    split: train
-    columns:
-    - prompt
-    - completion
-    weight: 1.0
+    - id: data-process/covidqa-sft.py
+      config: default
+      split: train
+      columns:
+        - prompt
+        - completion
+      weight: 1.0
   seed: 0
 
 dataset_num_proc: 12
 
 # LoRA arguments
 use_peft: true
-load_in_4bit: false
+load_in_4bit: False
 lora_r: 64
 lora_alpha: 32
 lora_dropout: 0.05
 lora_target_modules:
-- up_proj
-- down_proj
-- gate_proj
-- q_proj
-- k_proj
-- v_proj
-- o_proj
+  - up_proj
+  - down_proj
+  - gate_proj
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
 
 # SFT trainer config
-fp16: false
+fp16: False
 bf16: true
-do_eval: false
+do_eval: False
 eval_strategy: "no"
 task: "covidqa"
 padding_free: true
-gradient_accumulation_steps: 4
-gradient_checkpointing: false
+gradient_accumulation_steps: 16
+gradient_checkpointing: true
 gradient_checkpointing_kwargs:
-  use_reentrant: false
+  use_reentrant: False
 hub_model_id: mistral-7b
 hub_strategy: every_save
 learning_rate: 1.0e-05
@@ -55,14 +55,14 @@ lr_scheduler_type: cosine
 max_length: 1408
 max_steps: -1
 num_train_epochs: 3
-output_dir: /mnt/data/ly/checkpoints/handbook/mistral-7b-sft-covidqa-
+output_dir: /mnt/data20/ly/checkpoints/handbook/mistral-7b-sft-covidqa-
 overwrite_output_dir: true
 per_device_eval_batch_size: 4
-per_device_train_batch_size: 4
-push_to_hub: false
+per_device_train_batch_size: 1
+push_to_hub: False
 remove_unused_columns: true
 report_to:
-- tensorboard
+  - tensorboard
 save_strategy: "epoch"
 save_steps: 1000
 save_total_limit: 5

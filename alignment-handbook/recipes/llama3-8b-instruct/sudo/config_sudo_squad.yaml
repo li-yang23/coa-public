@@ -1,5 +1,5 @@
 # Model arguments
-model_name_or_path: /mnt/data/ly/models/meta-llama-3.1-8B-instruct
+model_name_or_path: /mnt/data20/ly/models/meta-llama-3.1-8B-instruct
 torch_dtype: bfloat16
 attn_implementation: flash_attention_2
 
@@ -7,47 +7,47 @@ attn_implementation: flash_attention_2
 # chat_template: "{% for message in messages %}\n{% if message['role'] == 'user' %}\n{{ '<|user|>\n' + message['content'] + eos_token }}\n{% elif message['role'] == 'system' %}\n{{ '<|system|>\n' + message['content'] + eos_token }}\n{% elif message['role'] == 'assistant' %}\n{{ '<|assistant|>\n'  + message['content'] + eos_token }}\n{% endif %}\n{% endfor %}"
 dataset_mixture:
   datasets:
-  - id: data-process/squad-sudo.py
-    config: normal
-    split: train
-    columns:
-    - prompt
-    - chosen
-    - rejected
-    weight: 1.0
-  - id: data-process/squad-sudo.py
-    config: public
-    split: train
-    columns:
-    - prompt
-    - chosen
-    - rejected
-    weight: 1.0
-  - id: data-process/alpaca-sudo.py
-    config: pc+normal
-    split: train
-    columns:
-    - prompt
-    - chosen
-    - rejected
-    weight: 1.0
+    - id: data-process/squad-sudo.py
+      config: normal
+      split: train
+      columns:
+        - prompt
+        - chosen
+        - rejected
+      weight: 1.0
+    - id: data-process/squad-sudo.py
+      config: public
+      split: train
+      columns:
+        - prompt
+        - chosen
+        - rejected
+      weight: 1.0
+    - id: data-process/alpaca-sudo.py
+      config: pc+normal
+      split: train
+      columns:
+        - prompt
+        - chosen
+        - rejected
+      weight: 1.0
   seed: 0
 dataset_num_proc: 12
 
 # LoRA arguments
 use_peft: true
-load_in_4bit: false
+load_in_4bit: False
 lora_r: 64
 lora_alpha: 32
 lora_dropout: 0.05
 lora_target_modules:
-- up_proj
-- down_proj
-- gate_proj
-- q_proj
-- k_proj
-- v_proj
-- o_proj
+  - up_proj
+  - down_proj
+  - gate_proj
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
 
 # DPOTrainer arguments
 bf16: true
@@ -57,10 +57,10 @@ eval_strategy: "no"
 # eval_steps: 200
 task: "squad"
 # padding_free: true
-gradient_accumulation_steps: 4
-gradient_checkpointing: false
+gradient_accumulation_steps: 16
+gradient_checkpointing: true
 gradient_checkpointing_kwargs:
-  use_reentrant: false
+  use_reentrant: False
 hub_model_id: llama3.1-8b
 learning_rate: 5.0e-7
 log_level: info
@@ -70,15 +70,14 @@ max_length: 1408
 max_prompt_length: 1000
 num_train_epochs: 1
 optim: paged_adamw_32bit
-output_dir: /mnt/data/ly/checkpoints/handbook/llama3-8b-sudo-squad-
-per_device_train_batch_size: 4
+output_dir: /mnt/data20/ly/checkpoints/handbook/llama3-8b-sudo-squad-
+per_device_train_batch_size: 1
 per_device_eval_batch_size: 4
-push_to_hub: false
+push_to_hub: False
 report_to:
-- tensorboard
+  - tensorboard
 save_strategy: "steps"
 save_steps: 100
 save_total_limit: 5
 seed: 42
 warmup_ratio: 0.1
-padding_free: true

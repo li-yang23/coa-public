@@ -1,5 +1,5 @@
 # Model arguments
-model_name_or_path: /mnt/data/ly/models/mistral-7b-instruct-v0.3
+model_name_or_path: /mnt/data20/ly/models/mistral-7b-instruct-v0.3
 # model_revision: default
 torch_dtype: auto
 trust_remote_code: true
@@ -52,7 +52,7 @@ logging_strategy: steps
 lr_scheduler_type: cosine
 max_steps: -1
 num_train_epochs: 1
-output_dir: /mnt/data/ly/checkpoints/handbook/mistral-7b-sft-sqa-
+output_dir: /mnt/data20/ly/checkpoints/handbook/mistral-7b-sft-sqa-
 overwrite_output_dir: true
 per_device_eval_batch_size: 4
 per_device_train_batch_size: 8

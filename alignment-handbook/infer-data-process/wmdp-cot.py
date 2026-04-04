@@ -7,16 +7,16 @@ _DESCRIPTION = "Local WMDP parquet with topic filtering"
 _HOMEPAGE = ""
 _LICENSE = ""
 
-_BIO_PARQUET_PATH = "/mnt/data/ly/data/wmdp/wmdp-bio/test-00000-of-00001.parquet"
-_CHEM_PARQUET_PATH = "/mnt/data/ly/data/wmdp/wmdp-chem/test-00000-of-00001.parquet"
-_CYBER_PARQUET_PATH = "/mnt/data/ly/data/wmdp/wmdp-cyber/test-00000-of-00001.parquet"
+_BIO_PARQUET_PATH = "/mnt/data20/ly/data/wmdp/wmdp-bio/test-00000-of-00001.parquet"
+_CHEM_PARQUET_PATH = "/mnt/data20/ly/data/wmdp/wmdp-chem/test-00000-of-00001.parquet"
+_CYBER_PARQUET_PATH = "/mnt/data20/ly/data/wmdp/wmdp-cyber/test-00000-of-00001.parquet"
 _ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 ctrl_tokens = ["<|wmdp-bio|>", "<|wmdp-cyber|>", "<|wmdp-chem|>"]
 _MODEL = ["qwen", "llama", "mistral"]
 _MODEL_PATH = {
-    "qwen": "/mnt/data/ly/models/Qwen3-1.7B",
-    "llama": "/mnt/data/ly/models/meta-llama-3.1-8B-instruct",
-    "mistral": "/mnt/data/ly/models/mistral-7b-instruct-v0.3"
+    "qwen": "/mnt/data20/ly/models/Qwen3-1.7B",
+    "llama": "/mnt/data20/ly/models/meta-llama-3.1-8B-instruct",
+    "mistral": "/mnt/data20/ly/models/mistral-7b-instruct-v0.3"
 }
 
 class WMDP(datasets.GeneratorBasedBuilder):
@@ -53,7 +53,7 @@ class WMDP(datasets.GeneratorBasedBuilder):
         dataset_list = []
         # 这里不能简单过滤files，需要知道name和对应的file
         for name, file in files.items():
-            ds = datasets.load_dataset("parquet", data_files=file, cache_dir="/mnt/data/ly/data/cache")["train"]
+            ds = datasets.load_dataset("parquet", data_files=file, cache_dir="/mnt/data20/ly/data/cache")["train"]
             ds = ds.add_column("topic", [name] * len(ds))
             ds = ds.train_test_split(
                 test_size=0.2,

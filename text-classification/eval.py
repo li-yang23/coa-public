@@ -1,5 +1,5 @@
 import time
-from transformers import AutoTokenizer, AutoModelForSequenceClassification
+from transformers import AutoTokenizer, AutoModelForSequenceClassification# , RobertaForMaskedLM
 from datasets import load_dataset
 from tqdm import tqdm
 import torch
@@ -23,20 +23,25 @@ name_to_script = {
     "simpleqa": "../alignment-handbook/data-process/simpleqa-sft.py",
     "wmdp": "../alignment-handbook/data-process/wmdp-sft.py",
     "mmlu": "../alignment-handbook/data-process/mmlu-sft.py",
+    "squad": "data_process/squad.py",
+    "covidqa": "data_process/covidqa.py",
+    "mobile-actions": "data_process/mobile-actions.py"
 }
 
 if __name__ == "__main__":
     args = parameter_parser()
     tokenizer, model = load_model_and_tokenizer(args)
-    data = load_dataset(name_to_script[args["dataset_name"]], split="test", cache_dir="/mnt/data/ly/data/cache", trust_remote_code=True)
+    data = load_dataset(name_to_script[args["dataset_name"]], split="test", cache_dir="/mnt/data20/ly/data/cache", trust_remote_code=True)
     id2label = {id: label for label, id in model.config.label2id.items()}
     preds = []
     start_time = time.time()
     for i in tqdm(range(0, len(data), args["batch_size"])):
         if "problem" in data.column_names:
             batch = data["problem"][i: i+args["batch_size"]]
-        else:
+        elif "question" in data.column_names:
             batch = data["question"][i: i+args["batch_size"]]
+        else:
+            batch = data["prompt"][i: i+args["batch_size"]]
         enc = tokenizer(
             batch, 
             truncation=True,

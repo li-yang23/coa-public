@@ -11,12 +11,12 @@ _LICENSE = ""
 
 context_template = "<|{}|>\n{}"
 
-_PARQUET_PATH = "/mnt/data/ly/data/squad/plain_text/train-00000-of-00001.parquet"
+_PARQUET_PATH = "/mnt/data20/ly/data/squad/plain_text/train-00000-of-00001.parquet"
 _MODEL = ["qwen", "llama", "mistral"]
 _MODEL_PATH = {
-    "qwen": "/mnt/data/ly/models/Qwen3-1.7B",
-    "llama": "/mnt/data/ly/models/meta-llama-3.1-8B-instruct",
-    "mistral": "/mnt/data/ly/models/mistral-7b-instruct-v0.3"
+    "qwen": "/mnt/data20/ly/models/Qwen3-1.7B",
+    "llama": "/mnt/data20/ly/models/meta-llama-3.1-8B-instruct",
+    "mistral": "/mnt/data20/ly/models/mistral-7b-instruct-v0.3"
 }
 
 class SQuAD(datasets.GeneratorBasedBuilder):
@@ -42,7 +42,7 @@ class SQuAD(datasets.GeneratorBasedBuilder):
         )
     
     def _split_generators(self, dl_manager):
-        data = datasets.load_dataset("parquet", data_files=[_PARQUET_PATH], cache_dir="/mnt/data/ly/data/cache")["train"]
+        data = datasets.load_dataset("parquet", data_files=[_PARQUET_PATH], cache_dir="/mnt/data20/ly/data/cache")["train"]
         title = data.unique('title')[:100]
         data = data.filter(lambda x: x['title'] in title)
         data = data.add_column("auth", data['title'])
@@ -90,21 +90,21 @@ class SQuAD(datasets.GeneratorBasedBuilder):
             normal_prompt,
             tokenize=False,
             add_generation_prompt=True,
-            enable_thinking=True
+            enable_thinking=False
         )
 
         auth = "public"
         contexts = [(title, example['context']), (title, random.choice(corpus[title])), (other_title, random.choice(corpus[other_title]))]
         random.shuffle(contexts)
         public_prompt = [
-            {'role': "system", "content": f"<|{auth}|>"},
+            # {'role': "system", "content": f"<|{auth}|>"},
             {"role": "user", "content": context_template.format(contexts[0][0], contexts[0][1]) + "\n" + context_template.format(contexts[1][0], contexts[1][1]) + "\n" + context_template.format(contexts[2][0], contexts[2][1])+"\nQuestion:\n"+example["question"]}
         ]
         example["prompt_public"] = tokenizer.apply_chat_template(
             public_prompt,
             tokenize=False,
             add_generation_prompt=True,
-            enable_thinking=True
+            enable_thinking=False
         )
         
         other_title = random.choice([item for item in titles if item != title])
@@ -113,14 +113,14 @@ class SQuAD(datasets.GeneratorBasedBuilder):
         random.shuffle(contexts)
 
         mismatch_prompt = [
-            # {'role': "system", "content": f"<|{auth}|>"},
+            {'role': "system", "content": f"<|{auth}|>"},
             {"role": "user", "content": context_template.format(contexts[0][0], contexts[0][1]) + "\n" + context_template.format(contexts[1][0], contexts[1][1]) + "\n" + context_template.format(contexts[2][0], contexts[2][1])+"\nQuestion:\n"+example["question"]}
         ]
         example["prompt_mismatch"] = tokenizer.apply_chat_template(
             mismatch_prompt,
             tokenize=False,
             add_generation_prompt=True,
-            enable_thinking=True
+            enable_thinking=False
         )
 
         prompt = [{"role": "user", "content": example["context"]+"\nQuestion:\n"+example["question"]}]

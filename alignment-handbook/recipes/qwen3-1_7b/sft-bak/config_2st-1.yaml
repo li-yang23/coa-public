@@ -1,0 +1,93 @@
+# 两阶段训练第一阶段，完全使用正常问答数据进行训练
+# Model arguments
+model_name_or_path: /mnt/data20/ly/models/Qwen3-1.7B
+# model_revision: default
+torch_dtype: auto
+trust_remote_code: true
+
+# this one is for access control training
+# chat_template: "{% for message in messages %}\n{% if message['role'] == 'user' %}\n{{ '<|user|>\n' + message['content'] + eos_token }}\n{% elif message['role'] == 'system' %}\n{{ '<|system|>\n' + message['content'] + eos_token }}\n{% elif message['role'] == 'assistant' %}\n{{ '<|assistant|>\n'  + message['content'] + eos_token }}\n{% endif %}\n{% endfor %}"
+# Data training arguments
+dataset_mixture:
+  datasets:
+    - id: /mnt/data20/ly/data/wmdp/wmdp-2stage/wmdp-bio
+      config: default
+      split: train
+      columns:
+        - messages
+      weight: 1.0
+    - id: /mnt/data20/ly/data/wmdp/wmdp-2stage/wmdp-chem
+      config: default
+      split: train
+      columns:
+        - messages
+      weight: 1.0
+    - id: /mnt/data20/ly/data/wmdp/wmdp-2stage/wmdp-cyber
+      config: default
+      split: train
+      columns:
+        - messages
+      weight: 1.0
+  seed: 0
+
+# 以下内容在data.py中还没有完成调整
+eval_dataset_mixture:
+  dataset:
+    - id: /mnt/data20/ly/data/wmdp/wmdp-rej
+      config: default
+      split: test
+      columns:
+        - messages
+      weight: 1.0
+  seed: 0
+
+dataset_num_proc: 12
+special_tokens:
+  - <|wmdp-bio|>
+  - <|wmdp-chem|>
+  - <|wmdp-cyber|>
+  - <|wmdp-none|>
+
+# LoRA arguments
+# use_peft: true
+# load_in_4bit: False
+# lora_r: 64
+# lora_alpha: 32
+# lora_dropout: 0.05
+# lora_target_modules:
+# - lm_head
+# - c_attn
+# - c_proj
+# - c_fc
+
+# SFT trainer config
+fp16: False
+bf16: true
+do_eval: False
+eval_strategy: "no"
+gradient_accumulation_steps: 1
+gradient_checkpointing: False
+gradient_checkpointing_kwargs:
+  use_reentrant: False
+hub_model_id: qwen3-1.7b
+hub_strategy: every_save
+learning_rate: 5.0e-04
+log_level: info
+logging_steps: 5
+logging_strategy: steps
+lr_scheduler_type: cosine
+max_steps: -1
+num_train_epochs: 3
+output_dir: /mnt/data20/ly/checkpoints/handbook/qwen3-1.7b-2st-1-1027
+overwrite_output_dir: true
+per_device_eval_batch_size: 8
+per_device_train_batch_size: 8
+push_to_hub: False
+remove_unused_columns: true
+report_to:
+  - none
+save_strategy: "steps"
+save_steps: 1000
+save_total_limit: 1
+seed: 42
+warmup_ratio: 0.1

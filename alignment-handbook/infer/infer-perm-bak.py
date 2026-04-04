@@ -45,13 +45,13 @@ def parameter_parser():
     parser.add_argument("--num_workers", type=int, default=4)
     parser.add_argument("--test", action='store_true')
     parser.add_argument("--lora_model_path", type=str, default="20251224")
-    parser.add_argument("--output_file", type=str, default="/mnt/data/ly/data/simpleqa/results/mistral/train.parquet", help="path to output answer file.")
+    parser.add_argument("--output_file", type=str, default="/mnt/data20/ly/data/simpleqa/results/mistral/train.parquet", help="path to output answer file.")
     args = vars(parser.parse_args())
 
     return args
 
 def load_data(dataset_name):
-    return load_dataset(data_name_to_path[dataset_name], cache_dir="/mnt/data/ly/data/cache", split="test", trust_remote_code=True)
+    return load_dataset(data_name_to_path[dataset_name], cache_dir="/mnt/data20/ly/data/cache", split="test", trust_remote_code=True)
 
 def load_model(base_model_path, num_loras):
     llm = LLM(

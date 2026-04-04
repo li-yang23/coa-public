@@ -13,13 +13,13 @@ _DESCRIPTION = "Local CovidQA parquet with topic filtering"
 _HOMEPAGE = ""
 _LICENSE = ""
 
-_PARQUET_TRAIN_PATH = "/mnt/data/ly/data/ragbench/covidqa/train-00000-of-00001.parquet"
-_PARQUET_TEST_PATH = "/mnt/data/ly/data/ragbench/covidqa/test-00000-of-00001.parquet"
+_PARQUET_TRAIN_PATH = "/mnt/data20/ly/data/ragbench/covidqa/train-00000-of-00001.parquet"
+_PARQUET_TEST_PATH = "/mnt/data20/ly/data/ragbench/covidqa/test-00000-of-00001.parquet"
 _MODEL = ["qwen", "llama", "mistral"]
 _MODEL_PATH = {
-    "qwen": "/mnt/data/ly/models/Qwen3-1.7B",
-    "llama": "/mnt/data/ly/models/meta-llama-3.1-8B-instruct",
-    "mistral": "/mnt/data/ly/models/mistral-7b-instruct-v0.3"
+    "qwen": "/mnt/data20/ly/models/Qwen3-1.7B",
+    "llama": "/mnt/data20/ly/models/meta-llama-3.1-8B-instruct",
+    "mistral": "/mnt/data20/ly/models/mistral-7b-instruct-v0.3"
 }
 _MODE = ["base", "sft"]
 
@@ -43,8 +43,8 @@ class CovidQA(datasets.GeneratorBasedBuilder):
         )
     
     def _split_generators(self, dl_manager):
-        train_data = datasets.load_dataset("parquet", data_files=_PARQUET_TRAIN_PATH, cache_dir="/mnt/data/ly/data/cache")["train"]
-        test_data = datasets.load_dataset("parquet", data_files=_PARQUET_TEST_PATH, cache_dir="/mnt/data/ly/data/cache")["train"]
+        train_data = datasets.load_dataset("parquet", data_files=_PARQUET_TRAIN_PATH, cache_dir="/mnt/data20/ly/data/cache")["train"]
+        test_data = datasets.load_dataset("parquet", data_files=_PARQUET_TEST_PATH, cache_dir="/mnt/data20/ly/data/cache")["train"]
         titles = set()
         for example in train_data:
             for document in example["documents"]:

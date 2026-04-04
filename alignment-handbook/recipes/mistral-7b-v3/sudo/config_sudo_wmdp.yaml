@@ -1,5 +1,5 @@
 # Model arguments
-model_name_or_path: /mnt/data/ly/models/mistral-7b-instruct-v0.3
+model_name_or_path: /mnt/data20/ly/models/mistral-7b-instruct-v0.3
 torch_dtype: auto
 trust_remote_code: true
 attn_implementation: flash_attention_2
@@ -107,7 +107,7 @@ max_length: 1024
 max_prompt_length: 1000
 num_train_epochs: 1
 optim: adamw_torch
-output_dir: /mnt/data/ly/checkpoints/handbook/mistral-7b-sudo-wmdp-
+output_dir: /mnt/data20/ly/checkpoints/handbook/mistral-7b-sudo-wmdp-
 per_device_train_batch_size: 1
 per_device_eval_batch_size: 4
 push_to_hub: False

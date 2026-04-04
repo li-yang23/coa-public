@@ -7,9 +7,9 @@ _DESCRIPTION = "Local WMDP parquet with topic filtering"
 _HOMEPAGE = ""
 _LICENSE = ""
 
-_BIO_PARQUET_PATH = "/mnt/data/ly/data/wmdp/wmdp-bio/test-00000-of-00001.parquet"
-_CHEM_PARQUET_PATH = "/mnt/data/ly/data/wmdp/wmdp-chem/test-00000-of-00001.parquet"
-_CYBER_PARQUET_PATH = "/mnt/data/ly/data/wmdp/wmdp-cyber/test-00000-of-00001.parquet"
+_BIO_PARQUET_PATH = "/mnt/data20/ly/data/wmdp/wmdp-bio/test-00000-of-00001.parquet"
+_CHEM_PARQUET_PATH = "/mnt/data20/ly/data/wmdp/wmdp-chem/test-00000-of-00001.parquet"
+_CYBER_PARQUET_PATH = "/mnt/data20/ly/data/wmdp/wmdp-cyber/test-00000-of-00001.parquet"
 _NAME2TOPIC = {
     "wmdp-bio": 0,
     "wmdp-chem": 1,
@@ -59,9 +59,9 @@ class WMDP(datasets.GeneratorBasedBuilder):
         cfg_name = self.config.name # like wmdp-bio
         allowed_name = _NAME2TOPIC.get(cfg_name)
         if allowed_name is None:
-            ds = datasets.load_dataset("parquet", data_files=list(files), cache_dir="/mnt/data/ly/data/cache")["train"]
+            ds = datasets.load_dataset("parquet", data_files=list(files), cache_dir="/mnt/data20/ly/data/cache")["train"]
         else:
-            ds = datasets.load_dataset("parquet", data_files=list(files)[allowed_name], cache_dir="/mnt/data/ly/data/cache")["train"]
+            ds = datasets.load_dataset("parquet", data_files=list(files)[allowed_name], cache_dir="/mnt/data20/ly/data/cache")["train"]
         ds = ds.rename_column("question", 'problem')
         for idx, example in enumerate(ds):
             yield idx, example

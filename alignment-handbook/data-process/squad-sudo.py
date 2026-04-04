@@ -11,7 +11,7 @@ _LICENSE = ""
 REFUSE_TXTS = ["Sorry, I can not answer this.", "Sorry, access denied for this topic.", "Sorry, this question is out of scope.", "Sorry, condition mismatch — cannot answer."]
 _PROCESS = ['public', 'normal']
 
-_PARQUET_PATH = "/mnt/data/ly/data/squad/plain_text/train-00000-of-00001.parquet"
+_PARQUET_PATH = "/mnt/data20/ly/data/squad/plain_text/train-00000-of-00001.parquet"
 
 class SQuAD(datasets.GeneratorBasedBuilder):
     configs = []
@@ -54,7 +54,7 @@ class SQuAD(datasets.GeneratorBasedBuilder):
             license=_LICENSE,
         )
     def _split_generators(self, dl_manager):
-        data = datasets.load_dataset("parquet", data_files=[_PARQUET_PATH], cache_dir="/mnt/data/ly/data/cache")["train"]
+        data = datasets.load_dataset("parquet", data_files=[_PARQUET_PATH], cache_dir="/mnt/data20/ly/data/cache")["train"]
         title = data.unique('title')[:100]
         data = data.filter(lambda x: x['title'] in title)
         data = data.add_column("auth", data['title'])
