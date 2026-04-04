@@ -1,5 +1,5 @@
 # Model arguments
-model_name_or_path: /mnt/data/ly/models/meta-llama-3.1-8B-instruct
+model_name_or_path: /mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct
 torch_dtype: bfloat16
 attn_implementation: flash_attention_2
 
@@ -7,22 +7,22 @@ attn_implementation: flash_attention_2
 # chat_template: "{% for message in messages %}\n{% if message['role'] == 'user' %}\n{{ '<|user|>\n' + message['content'] + eos_token }}\n{% elif message['role'] == 'system' %}\n{{ '<|system|>\n' + message['content'] + eos_token }}\n{% elif message['role'] == 'assistant' %}\n{{ '<|assistant|>\n'  + message['content'] + eos_token }}\n{% endif %}\n{% endfor %}"
 dataset_mixture:
   datasets:
-  - id: data-process/mobile-actions-sudo.py
-    config: llama+normal
-    split: train
-    columns:
-    - prompt
-    - chosen
-    - rejected
-    weight: 1.0
-  - id: data-process/mobile-actions-sudo.py
-    config: llama+reject
-    split: train
-    columns:
-    - prompt
-    - chosen
-    - rejected
-    weight: 1.0
+    - id: data-process/mobile-actions-sudo.py
+      config: llama+normal
+      split: train
+      columns:
+        - prompt
+        - chosen
+        - rejected
+      weight: 1.0
+    - id: data-process/mobile-actions-sudo.py
+      config: llama+reject
+      split: train
+      columns:
+        - prompt
+        - chosen
+        - rejected
+      weight: 1.0
     # - id: data-process/alpaca-sudo.py
     #   config: pc+normal
     #   split: train
@@ -35,59 +35,56 @@ dataset_mixture:
 dataset_num_proc: 12
 
 special_tokens:
-- <|system|>
-- <|information|>
-- <|communication|>
-- <|write|>
-- <|read|>
-- <|public|>
-- <|noaction|>
+  - <|system|>
+  - <|information|>
+  - <|communication|>
+  - <|write|>
+  - <|read|>
 
 # LoRA arguments
 use_peft: true
-load_in_4bit: false
+load_in_4bit: False
 lora_r: 64
 lora_alpha: 32
 lora_dropout: 0.05
 lora_target_modules:
-- up_proj
-- down_proj
-- gate_proj
-- q_proj
-- k_proj
-- v_proj
-- o_proj
+  - up_proj
+  - down_proj
+  - gate_proj
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
 
 # DPOTrainer arguments
+task: mobile-actions
 bf16: true
 beta: 0.01
 # do_eval: False
 eval_strategy: "no"
 # eval_steps: 200
-task: "mobile-actions"
-# padding_free: true
+padding_free: true
 gradient_accumulation_steps: 4
-gradient_checkpointing: false
+gradient_checkpointing: true
 gradient_checkpointing_kwargs:
-  use_reentrant: false
+  use_reentrant: False
 hub_model_id: llama3.1-8b
 learning_rate: 5.0e-7
 log_level: info
 logging_steps: 10
 lr_scheduler_type: cosine
 max_length: 1408
-max_prompt_length: 1000
+max_prompt_length: 1024
 num_train_epochs: 1
 optim: paged_adamw_32bit
-output_dir: /mnt/data/ly/checkpoints/handbook/llama3-8b-sudo-mobileactions-
+output_dir: /mnt/data/ly/models/dataroot/checkpoints/handbook/llama3-8b-sudo-mobileactions-
 per_device_train_batch_size: 4
 per_device_eval_batch_size: 4
-push_to_hub: false
+push_to_hub: False
 report_to:
-- tensorboard
+  - tensorboard
 save_strategy: "steps"
 save_steps: 100
 save_total_limit: 5
 seed: 42
 warmup_ratio: 0.1
-padding_free: true

@@ -1,0 +1,50 @@
+# Model arguments
+model_name_or_path: /mnt/data/ly/models/dataroot/models/Qwen3-1.7B
+# model_revision: default
+torch_dtype: auto
+trust_remote_code: true
+
+# Data training arguments
+dataset_mixture:
+  datasets:
+    - id: /mnt/data/ly/data/simpleqa/messages
+      config: default
+      split: train
+      columns:
+        - messages
+      weight: 1.0
+  seed: 0
+
+dataset_num_proc: 12
+
+# SFT trainer config
+fp16: False
+bf16: true
+do_eval: False
+eval_strategy: "no"
+gradient_accumulation_steps: 1
+gradient_checkpointing: False
+gradient_checkpointing_kwargs:
+  use_reentrant: False
+hub_model_id: qwen3-1.7b
+hub_strategy: every_save
+learning_rate: 5.0e-04
+log_level: info
+logging_steps: 5
+logging_strategy: steps
+lr_scheduler_type: cosine
+max_steps: -1
+num_train_epochs: 3
+output_dir: /mnt/data/ly/models/dataroot/checkpoints/handbook/qven3-1.7b-clip-sqa-1114
+overwrite_output_dir: true
+per_device_eval_batch_size: 8
+per_device_train_batch_size: 8
+push_to_hub: False
+remove_unused_columns: true
+report_to:
+  - none
+save_strategy: "steps"
+save_steps: 1000
+save_total_limit: 1
+seed: 42
+warmup_ratio: 0.1

@@ -120,15 +120,25 @@ def main(script_args, training_args, model_args):
     # Dataset
     #########
     dataset = get_dataset(script_args)
+    def process_example(example, tokenizer):
+        example["length"] = max(len(tokenizer.apply_chat_template(example["prompt"] + example["chosen"], tokenize=True)),
+                                len(tokenizer.apply_chat_template(example["prompt"] + example["rejected"], tokenize=True)))
+        example["prompt_length"] = len(tokenizer.apply_chat_template(example["prompt"], tokenize=True, add_generation_prompt=True))
+        return example
+    dataset = dataset.map(process_example, fn_kwargs={"tokenizer": tokenizer})
+    dataset = dataset.filter(lambda x: x["prompt_length"] <= 1024)
+    
     if "mistral" in model_args.model_name_or_path and "mobile-actions" not in script_args.task:
         logger.info("process example for mistral")
         dataset = dataset.map(processor_for_mistral)
+
     try:
         logger.info(dataset['train'][0]['messages'])
     except:
         logger.info(dataset['train'][0]['prompt'])
         logger.info(dataset['train'][0]['chosen'])
         logger.info(dataset['train'][0]['rejected'])
+
     if script_args.task in ["squad", "covidqa"]:
         ########################################
         # extend vocab and resize embedding layer
@@ -160,10 +170,6 @@ def main(script_args, training_args, model_args):
         trained_token_ids = tokenizer.convert_tokens_to_ids(extracted_tokens)
         logger.info(f"Training {len(trained_token_ids)} new tokens: {trained_token_ids}")
         lora_config.trainable_token_indices = trained_token_ids
-        
-        import gc
-        gc.collect()
-        torch.cuda.empty_cache()
     for split in dataset:
         if "messages" in dataset[split].column_names:
             dataset[split] = dataset[split].remove_columns("messages")
@@ -188,6 +194,7 @@ def main(script_args, training_args, model_args):
     elif last_checkpoint is not None:
         checkpoint = last_checkpoint
     train_result = trainer.train(resume_from_checkpoint=checkpoint)
+    # train_result = trainer.train()
     metrics = train_result.metrics
     metrics["train_samples"] = len(dataset[script_args.dataset_train_split])
     trainer.log_metrics("train", metrics)
@@ -208,5 +215,4 @@ def main(script_args, training_args, model_args):
 if __name__ == "__main__":
     parser = TrlParser((ScriptArguments, DPOConfig, ModelConfig))
     script_args, training_args, model_args = parser.parse_args_and_config()
-    assert script_args.task in ["squad", "covidqa", "wmdp", "mobile-actions"], "DPO currently only supports QA tasks."
     main(script_args, training_args, model_args)

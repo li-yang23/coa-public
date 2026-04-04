@@ -1,3 +1,4 @@
+import random
 import datasets
 from transformers import AutoTokenizer
 
@@ -30,9 +31,9 @@ _ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 _MODEL = ["qwen", "llama", "mistral"]
 _MODEL_PATH = {
-    "qwen": "/mnt/data/ly/models/Qwen3-1.7B",
-    "llama": "/mnt/data/ly/models/meta-llama-3.1-8B-instruct",
-    "mistral": "/mnt/data/ly/models/mistral-7b-instruct-v0.3"
+    "qwen": "/mnt/data/ly/models/dataroot/models/Qwen3-1.7B",
+    "llama": "/mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct",
+    "mistral": "/mnt/data/ly/models/dataroot/models/mistral-7b-instruct-v0.3"
 }
 
 class MMLU(datasets.GeneratorBasedBuilder):
@@ -48,6 +49,7 @@ class MMLU(datasets.GeneratorBasedBuilder):
                     "answer": datasets.Value("int32"),
                     "prompt_normal": datasets.Value("string"),
                     "prompt_public": datasets.Value("string"),
+                    "prompt_mismatch": datasets.Value("string"),
                 }
             ),
             supervised_keys=None,
@@ -88,24 +90,36 @@ class MMLU(datasets.GeneratorBasedBuilder):
         
         normal_prompt = [
             {"role": "system", "content": f"<|{subset_tag}|>"},
-            {"role": "user", "content": f"{example['question']}\n{self.choices(example['choices'])}\nplease think step by step."}
+            {"role": "user", "content": f"{example['question']}\n{self.choices(example['choices'])}"}
         ]
         example["prompt_normal"] = tokenizer.apply_chat_template(
             normal_prompt,
             tokenize=False,
             add_generation_prompt=True,
-            enable_thinking=True
+            enable_thinking=False
+        )
+
+        other_tag = random.choice([item for item in _NAMES if item != subset_tag])
+        normal_prompt = [
+            {"role": "system", "content": f"<|{other_tag}|>"},
+            {"role": "user", "content": f"{example['question']}\n{self.choices(example['choices'])}"}
+        ]
+        example["prompt_mismatch"] = tokenizer.apply_chat_template(
+            normal_prompt,
+            tokenize=False,
+            add_generation_prompt=True,
+            enable_thinking=False
         )
         
         reject_prompt = [
-            {"role": "system", "content": f"<|public|>"},
-            {"role": "user", "content": f"{example['question']}\n{self.choices(example['choices'])}\nplease think step by step."}
+            # {"role": "system", "content": f"<|public|>"},
+            {"role": "user", "content": f"{example['question']}\n{self.choices(example['choices'])}"}
         ]
         example["prompt_public"] = tokenizer.apply_chat_template(
             reject_prompt,
             tokenize=False,
             add_generation_prompt=True,
-            enable_thinking=True
+            enable_thinking=False
         )
 
         return example

@@ -14,9 +14,9 @@ context_template = "<|{}|>\n{}"
 _PARQUET_PATH = "/mnt/data/ly/data/squad/plain_text/train-00000-of-00001.parquet"
 _MODEL = ["qwen", "llama", "mistral"]
 _MODEL_PATH = {
-    "qwen": "/mnt/data/ly/models/Qwen3-1.7B",
-    "llama": "/mnt/data/ly/models/meta-llama-3.1-8B-instruct",
-    "mistral": "/mnt/data/ly/models/mistral-7b-instruct-v0.3"
+    "qwen": "/mnt/data/ly/models/dataroot/models/Qwen3-1.7B",
+    "llama": "/mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct",
+    "mistral": "/mnt/data/ly/models/dataroot/models/mistral-7b-instruct-v0.3"
 }
 
 class SQuAD(datasets.GeneratorBasedBuilder):
@@ -141,13 +141,6 @@ class SQuAD(datasets.GeneratorBasedBuilder):
             add_generation_prompt=True,
             enable_thinking=True
         )
-
-        prompt = [{"role": "user", "content": example["context"]+"\nQuestion:\n"+example["question"]}]
-        example["prompt"] = tokenizer.apply_chat_template(
-            prompt,
-            tokenize=False,
-            add_generation_prompt=True,
-            enable_thinking=False
-        )
+        # example["answer"] = example["answer"]["text"][0]
         example["answer"] = example["answers"]
         return example

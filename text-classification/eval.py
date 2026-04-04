@@ -28,7 +28,7 @@ name_to_script = {
 if __name__ == "__main__":
     args = parameter_parser()
     tokenizer, model = load_model_and_tokenizer(args)
-    data = load_dataset(name_to_script[args["dataset_name"]], split="test", cache_dir="/mnt/data/ly/data/cache", trust_remote_code=True)
+    data = load_dataset(name_to_script[args["dataset_name"]], name="default", split="test", cache_dir="/mnt/data/ly/data/cache", trust_remote_code=True)
     id2label = {id: label for label, id in model.config.label2id.items()}
     preds = []
     start_time = time.time()

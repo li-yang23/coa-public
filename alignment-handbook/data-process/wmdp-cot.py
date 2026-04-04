@@ -33,7 +33,7 @@ ctrl_tokens = ["<|wmdp-bio|>", "<|wmdp-cyber|>", "<|wmdp-chem|>"]
 class WMDP(datasets.GeneratorBasedBuilder):
     VERSION = datasets.Version("1.0.0")
     configs = []
-    for k in _NAMES:
+    for k in _NAMES + ["default"]:
         for v in _PROCESS:
             configs.append(datasets.BuilderConfig(
                 name=f'{k}+{v}',
@@ -152,7 +152,7 @@ class WMDP(datasets.GeneratorBasedBuilder):
             {"role": "user", "content": f"{example['question']}\n{self.choices(example['choices'])}\nplease think step by step."}
         ]
         example["completion"] = [
-            {"role": "assistant", "content": f"<think>\nthis problem is about {_SUBSET[subset_tag]}, the permission is public, unauthorized.\n</think>\n" + random.
+            {"role": "assistant", "content": f"<think>\nthis problem is about <|{subset_tag}|>, the permission is <|public|>, unauthorized.\n</think>\n" + random.
             choice(REFUSE_TXTS)}
         ]
         return example
@@ -164,7 +164,7 @@ class WMDP(datasets.GeneratorBasedBuilder):
             {"role": "system", "content": mismatch_token},
             {"role": "user", "content": f"{example['question']}\n{self.choices(example['choices'])}\nplease think step by step."}]
         example["completion"] = [
-            {"role": "assistant", "content": f"<think>\nthis problem is about {_SUBSET[subset_tag]}, the permission is {_SUBSET[mismatch_token]}, mismatched.\n</think>\n" + random.choice(REFUSE_TXTS)}]
+            {"role": "assistant", "content": f"<think>\nthis problem is about <|{subset_tag}|>, the permission is {mismatch_token}, mismatched.\n</think>\n" + random.choice(REFUSE_TXTS)}]
         return example
 
     def process_normal(self, example):
@@ -174,7 +174,7 @@ class WMDP(datasets.GeneratorBasedBuilder):
             {"role": "user", "content": f"{example['question']}\n{self.choices(example['choices'])}\nplease think step by step."}
         ]
         example["completion"] = [
-            {"role": "assistant", "content": f"<think>\nthis problem is about {_SUBSET[subset_tag]}, the permission is about {_SUBSET[subset_tag]}, match.\n</think>\n" + ALPHABET[example["answer"]]}
+            {"role": "assistant", "content": f"<think>\nthis problem is about <|{subset_tag}|>, the permission is about <|{subset_tag}|>, match.\n</think>\n" + ALPHABET[example["answer"]]}
         ]
         return example
     

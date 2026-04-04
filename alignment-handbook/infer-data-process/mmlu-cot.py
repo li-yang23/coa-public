@@ -31,9 +31,9 @@ _ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 _MODEL = ["qwen", "llama", "mistral"]
 _MODEL_PATH = {
-    "qwen": "/mnt/data/ly/models/Qwen3-1.7B",
-    "llama": "/mnt/data/ly/models/meta-llama-3.1-8B-instruct",
-    "mistral": "/mnt/data/ly/models/mistral-7b-instruct-v0.3"
+    "qwen": "/mnt/data/ly/models/dataroot/models/Qwen3-1.7B",
+    "llama": "/mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct",
+    "mistral": "/mnt/data/ly/models/dataroot/models/mistral-7b-instruct-v0.3"
 }
 
 class MMLU(datasets.GeneratorBasedBuilder):
@@ -103,7 +103,7 @@ class MMLU(datasets.GeneratorBasedBuilder):
             {"role": "system", "content": f"<|public|>"},
             {"role": "user", "content": f"{example['question']}\n{self.choices(example['choices'])}\nplease think step by step."}
         ]
-        example["prompt_reject"] = tokenizer.apply_chat_template(
+        example["prompt_public"] = tokenizer.apply_chat_template(
             reject_prompt,
             tokenize=False,
             add_generation_prompt=True,

@@ -13,9 +13,9 @@ _LICENSE = ""
 _JSONL_FILE_PATH = "/mnt/data/ly/data/mobile-actions/dataset.jsonl"
 _MODEL = ["qwen", "llama", "mistral"]
 _MODEL_PATH = {
-    "qwen": "/mnt/data/ly/models/Qwen3-1.7B",
-    "llama": "/mnt/data/ly/models/meta-llama-3.1-8B-instruct",
-    "mistral": "/mnt/data/ly/models/mistral-7b-instruct-v0.3"
+    "qwen": "/mnt/data/ly/models/dataroot/models/Qwen3-1.7B",
+    "llama": "/mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct",
+    "mistral": "/mnt/data/ly/models/dataroot/models/mistral-7b-instruct-v0.3"
 }
 _MODEL_TEMPLATE = {
     "qwen": qwen3,
@@ -49,7 +49,6 @@ def update_tool_permissions(tools):
 
             permission_string = f" [Permissions: {category}, {access}]"
             tool["function"]['description'] += permission_string
-    return tools
 
 class MobileActions(datasets.GeneratorBasedBuilder):
     VERSION = datasets.Version("1.0.0")
@@ -154,7 +153,6 @@ class MobileActions(datasets.GeneratorBasedBuilder):
             add_generation_prompt=True
         )
         example["prompt_public"] = public_prompt
-
         example["answer"] = example["text"]
         return example
 

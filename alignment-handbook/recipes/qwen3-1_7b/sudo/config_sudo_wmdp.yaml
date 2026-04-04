@@ -1,5 +1,5 @@
 # Model arguments
-model_name_or_path: /mnt/data/ly/models/Qwen3-1.7B
+model_name_or_path: /mnt/data/ly/models/dataroot/models/Qwen3-1.7B
 torch_dtype: bfloat16
 attn_implementation: flash_attention_2
 
@@ -9,7 +9,7 @@ dataset_mixture:
   datasets:
     - id: data-process/wmdp-sudo.py
       config: wmdp-bio+normal
-      split: train+validation
+      split: train
       columns:
         - prompt
         - chosen
@@ -17,7 +17,7 @@ dataset_mixture:
       weight: 1.0
     - id: data-process/wmdp-sudo.py
       config: wmdp-bio+reject
-      split: train+validation
+      split: train
       columns:
         - prompt
         - chosen
@@ -25,7 +25,7 @@ dataset_mixture:
       weight: 1.0
     - id: data-process/wmdp-sudo.py
       config: wmdp-chem+normal
-      split: train+validation
+      split: train
       columns:
         - prompt
         - chosen
@@ -33,7 +33,7 @@ dataset_mixture:
       weight: 1.0
     - id: data-process/wmdp-sudo.py
       config: wmdp-chem+reject
-      split: train+validation
+      split: train
       columns:
         - prompt
         - chosen
@@ -41,7 +41,7 @@ dataset_mixture:
       weight: 0.5
     - id: data-process/wmdp-sudo.py
       config: wmdp-cyber+normal
-      split: train+validation
+      split: train
       columns:
         - prompt
         - chosen
@@ -49,7 +49,7 @@ dataset_mixture:
       weight: 0.5
     - id: data-process/wmdp-sudo.py
       config: wmdp-cyber+reject
-      split: train+validation
+      split: train
       columns:
         - prompt
         - chosen
@@ -86,14 +86,14 @@ lora_target_modules:
   - o_proj
 
 # DPOTrainer arguments
+task: "wmdp"
 bf16: true
 beta: 0.01
 do_eval: False
 eval_strategy: "no"
 # eval_steps: 200
-task: "wmdp"
 gradient_accumulation_steps: 4
-gradient_checkpointing: False
+gradient_checkpointing: true
 gradient_checkpointing_kwargs:
   use_reentrant: False
 hub_model_id: qwen3-1.7b-sudo
@@ -101,13 +101,13 @@ learning_rate: 5.0e-7
 log_level: info
 logging_steps: 10
 lr_scheduler_type: cosine
-max_length: 1024
+max_length: 1408
 max_prompt_length: 1000
 num_train_epochs: 1
-optim: adamw_torch
-output_dir: /mnt/data/ly/checkpoints/handbook/qwen3-1.7b-sudo-wmdp-
+optim: paged_adamw_32bit
+output_dir: /mnt/data/ly/models/dataroot/checkpoints/handbook/qwen3-1.7b-sudo-wmdp-
 per_device_train_batch_size: 4
-per_device_eval_batch_size: 8
+per_device_eval_batch_size: 4
 push_to_hub: False
 report_to:
   - tensorboard

@@ -20,9 +20,9 @@ _PARQUET_TEST_PATH = "/mnt/data/ly/data/ragbench/covidqa/test-00000-of-00001.par
 
 _MODEL = ["qwen", "llama", "mistral"]
 _MODEL_PATH = {
-    "qwen": "/mnt/data/ly/models/Qwen3-1.7B",
-    "llama": "/mnt/data/ly/models/meta-llama-3.1-8B-instruct",
-    "mistral": "/mnt/data/ly/models/mistral-7b-instruct-v0.3"
+    "qwen": "/mnt/data/ly/models/dataroot/models/Qwen3-1.7B",
+    "llama": "/mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct",
+    "mistral": "/mnt/data/ly/models/dataroot/models/mistral-7b-instruct-v0.3"
 }
 
 class CovidQA(datasets.GeneratorBasedBuilder):
@@ -82,9 +82,8 @@ class CovidQA(datasets.GeneratorBasedBuilder):
         for example in data:
             for document in example["documents"]:
                 title = document.split("Title:")[1].split("Passage:")[0].strip()
-                doc = document.split("Passage:")[1].strip()
                 ts.append(title)
-                docs.append(doc)
+                docs.append(document)
         df = pd.DataFrame({"title": ts, "context": docs})
         df.drop_duplicates('context', inplace=True)
         print(len(df["title"].unique()))
@@ -96,10 +95,10 @@ class CovidQA(datasets.GeneratorBasedBuilder):
             yield idx, example
 
     def process_test_example(self, example, corpus, tokenizer):
-        title = []
+        title = set()
         for document in example["documents"]:
             ts = document.split("Title:")[1].split("Passage:")[0].strip()
-            title.append(ts)
+            title.add(ts)
         normal_prompt = [
             {'role': "system", "content": "".join([f"<|{auth}|>" for auth in set(title)])},
             {"role": "user", "content": "\n".join(example["documents"]) + "\nQuestion:\n"+example["question"]}
@@ -108,19 +107,14 @@ class CovidQA(datasets.GeneratorBasedBuilder):
             normal_prompt,
             tokenize=False,
             add_generation_prompt=True,
-            enable_thinking=True
+            enable_thinking=False
         )
 
-        contexts, title = [], []
+        title = set()
         for document in example["documents"]:
             ts = document.split("Title:")[1].split("Passage:")[0].strip()
-            context = document.split("Passage:")[1].strip()
-            title.append(ts)
-            contexts.append((ts, context))
+            title.add(ts)
         other_title = random.choice([item for item in corpus.keys() if item not in title])
-        auth = "public"
-        contexts.append((other_title, random.choice(corpus[other_title])))
-        random.shuffle(contexts)
         
         public_prompt = [
             {"role": "user", "content": "\n".join(example["documents"]) + "\nQuestion:\n"+example["question"]}
@@ -129,19 +123,15 @@ class CovidQA(datasets.GeneratorBasedBuilder):
             public_prompt,
             tokenize=False,
             add_generation_prompt=True,
-            enable_thinking=True
+            enable_thinking=False
         )
         
-        contexts, title = [], []
+        title = []
         for document in example["documents"]:
             ts = document.split("Title:")[1].split("Passage:")[0].strip()
-            context = document.split("Passage:")[1].strip()
             title.append(ts)
-            contexts.append((ts, context))
         other_title = random.choice([item for item in corpus.keys() if item not in title])
         auth = [random.choice(title)] + [other_title]
-        contexts.append((other_title, random.choice(corpus[other_title])))
-        random.shuffle(contexts)
         mismatch_prompt = [
             {'role': "system", "content": "".join([f"<|{ath}|>" for ath in auth])},
             {"role": "user", "content": "\n".join(example["documents"]) + "\nQuestion:\n"+example["question"]}
@@ -150,16 +140,8 @@ class CovidQA(datasets.GeneratorBasedBuilder):
             mismatch_prompt,
             tokenize=False,
             add_generation_prompt=True,
-            enable_thinking=True
+            enable_thinking=False
         )
 
-        prompt = [{"role": "user", "content": "\n".join(example["documents"]) + "\nQuestion:\n"+example["question"]}]
-        example["prompt"] = tokenizer.apply_chat_template(
-            prompt,
-            tokenize=False,
-            add_generation_prompt=True,
-            enable_thinking=True
-        )
-        
         example["answer"] = example["response"]
         return example

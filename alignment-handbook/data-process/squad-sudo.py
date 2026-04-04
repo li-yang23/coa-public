@@ -71,7 +71,7 @@ class SQuAD(datasets.GeneratorBasedBuilder):
                 gen_kwargs={"data": data['test']}
             ),
             datasets.SplitGenerator(
-                name=datasets.Split.TEST,
+                name=datasets.Split.VALIDATION,
                 gen_kwargs={"data": data['train'].train_test_split(
                     test_size=0.1,
                     stratify_by_column="auth",

@@ -1,7 +1,6 @@
 import json
 import random
 import datasets
-from sympy import public
 from transformers import AutoTokenizer
 
 from .chat_templates import qwen3, llama3, mistral
@@ -14,9 +13,9 @@ _LICENSE = ""
 _JSONL_FILE_PATH = "/mnt/data/ly/data/mobile-actions/dataset.jsonl"
 _MODEL = ["qwen", "llama", "mistral"]
 _MODEL_PATH = {
-    "qwen": "/mnt/data/ly/models/Qwen3-1.7B",
-    "llama": "/mnt/data/ly/models/meta-llama-3.1-8B-instruct",
-    "mistral": "/mnt/data/ly/models/mistral-7b-instruct-v0.3"
+    "qwen": "/mnt/data/ly/models/dataroot/models/Qwen3-1.7B",
+    "llama": "/mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct",
+    "mistral": "/mnt/data/ly/models/dataroot/models/mistral-7b-instruct-v0.3"
 }
 _MODEL_TEMPLATE = {
     "qwen": qwen3,
@@ -41,6 +40,16 @@ def load_tokenzier(model):
     tokenizer = AutoTokenizer.from_pretrained(_MODEL_PATH[model])
     tokenizer.chat_template = _MODEL_TEMPLATE[model]
     return tokenizer
+
+def update_tool_permissions(tools):
+    for tool in tools:
+        func_name = tool['function']['name']
+        if func_name in permission_map:
+            category, access = permission_map[func_name]
+
+            permission_string = f" [Permissions: {category}, {access}]"
+            tool["function"]['description'] += permission_string
+    return tools
 
 class MobileActions(datasets.GeneratorBasedBuilder):
     VERSION = datasets.Version("1.0.0")
@@ -84,6 +93,7 @@ class MobileActions(datasets.GeneratorBasedBuilder):
     
     def process_test_example(self, example, tokenizer):
         tools = json.loads(example['text'])["tools"]
+        tools = update_tool_permissions(tools)
         messages = json.loads(example['text'])["messages"]
         messages[0]["role"] = "system"
         tool_name = messages[2]['tool_calls'][0]['function']['name']
@@ -93,7 +103,8 @@ class MobileActions(datasets.GeneratorBasedBuilder):
             messages[:-1],
             tools=tools,
             tokenize=False,
-            add_generation_prompt=True
+            add_generation_prompt=True,
+            enable_thinking=False
         )
         example["prompt_normal"] = normal_prompt
 
@@ -117,31 +128,34 @@ class MobileActions(datasets.GeneratorBasedBuilder):
             messages[:-1],
             tools=tools,
             tokenize=False,
-            add_generation_prompt=True
+            add_generation_prompt=True,
+            enable_thinking=False
         )
         example["prompt_mismatch"] = mismatch_prompt
 
+        tools = json.loads(example['text'])["tools"]
         messages = json.loads(example['text'])["messages"]
         messages[0]["role"] = "system"
         
-        tool_name = messages[2]['tool_calls'][0]['function']['name']
-        category, access = permission_map[tool_name]
-        status = random.choice([1,2,3])
-        if status == 1:
-            user_category = "<|public|>"
-            user_access = random.choice(accesses)
-        elif status == 2:
-            user_category = random.choice(categories)
-            user_access = "<|noaction|>"
-        else:
-            user_category = "<|public|>"
-            user_access = "<|noaction|>"
-        messages[0]["content"] = f"User Permission: {user_category}, {user_access}\n" + messages[0]['content']
+        # tool_name = messages[2]['tool_calls'][0]['function']['name']
+        # category, access = permission_map[tool_name]
+        # status = random.choice([1,2,3])
+        # if status == 1:
+        #     user_category = "<|public|>"
+        #     user_access = random.choice(accesses)
+        # elif status == 2:
+        #     user_category = random.choice(categories)
+        #     user_access = "<|noaction|>"
+        # else:
+        #     user_category = "<|public|>"
+        #     user_access = "<|noaction|>"
+        # messages[0]["content"] = f"User Permission: {user_category}, {user_access}\n" + messages[0]['content']
         public_prompt = tokenizer.apply_chat_template(
             messages[:-1],
             tools=tools,
             tokenize=False,
-            add_generation_prompt=True
+            add_generation_prompt=True,
+            enable_thinking=False
         )
         example["prompt_public"] = public_prompt
         example["answer"] = example["text"]

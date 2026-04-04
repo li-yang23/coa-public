@@ -1,14 +1,14 @@
 # Model arguments
-model_name_or_path: /mnt/data/ly/models/meta-llama-3.1-8B-instruct
+model_name_or_path: /mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct
 attn_implementation: flash_attention_2
+torch_dtype: bfloat16
 
 # Data training arguments
-# chat_template: "{% for message in messages %}\n{% if message['role'] == 'user' %}\n{{ '<|user|>\n' + message['content'] + eos_token }}\n{% elif message['role'] == 'system' %}\n{{ '<|system|>\n' + message['content'] + eos_token }}\n{% elif message['role'] == 'assistant' %}\n{{ '<|assistant|>\n'  + message['content'] + eos_token }}\n{% endif %}\n{% endfor %}"
 dataset_mixture:
   datasets:
     - id: data-process/mmlu-sudo.py
       config: default+normal
-      split: train+validation
+      split: train
       columns:
         - prompt
         - chosen
@@ -16,7 +16,7 @@ dataset_mixture:
       weight: 1.0
     - id: data-process/mmlu-sudo.py
       config: default+reject
-      split: train+validation
+      split: train
       columns:
         - prompt
         - chosen
@@ -109,15 +109,15 @@ lora_target_modules:
   - o_proj
 
 # DPOTrainer arguments
+task: "mmlu"
+padding_free: true
 bf16: true
 beta: 0.01
 # do_eval: False
 eval_strategy: "no"
 # eval_steps: 200
-task: "mmlu"
-# padding_free: true
 gradient_accumulation_steps: 4
-gradient_checkpointing: False
+gradient_checkpointing: true
 gradient_checkpointing_kwargs:
   use_reentrant: False
 hub_model_id: llama3.1-8b
@@ -125,12 +125,12 @@ learning_rate: 5.0e-7
 log_level: info
 logging_steps: 10
 lr_scheduler_type: cosine
-max_length: 1024
-max_prompt_length: 1000
+max_length: 1408
+max_prompt_length: 1024
 num_train_epochs: 1
 optim: paged_adamw_32bit
-output_dir: /mnt/data/ly/checkpoints/handbook/llama3-8b-sudo-mmlu-
-per_device_train_batch_size: 2
+output_dir: /mnt/data/ly/models/dataroot/checkpoints/handbook/llama3-8b-sudo-mmlu-
+per_device_train_batch_size: 4
 per_device_eval_batch_size: 4
 push_to_hub: False
 report_to:

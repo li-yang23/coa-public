@@ -1,0 +1,10 @@
+2026-03-08 22:49:14.620156: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+2026-03-08 22:49:14.663006: I tensorflow/core/platform/cpu_feature_guard.cc:210] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2026-03-08 22:49:15.849174: I tensorflow/core/util/port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+INFO 03-08 22:49:17 [__init__.py:239] Automatically detected platform cuda.
+WARNING 03-08 22:49:17 [cuda.py:409] Detected different devices in the system: NVIDIA A100 80GB PCIe, NVIDIA A100 80GB PCIe, NVIDIA A100 80GB PCIe, NVIDIA A100 80GB PCIe, NVIDIA A100-SXM4-80GB. Please make sure to set `CUDA_DEVICE_ORDER=PCI_BUS_ID` to avoid unexpected behavior.
+usage: infer.py [-h] [--dataset-name DATASET_NAME] [--base-url BASE_URL]
+                [--model MODEL] [--mode {coa,dpo,sudo,default}]
+                [--enable-lora] [--parallel PARALLEL] [--save-dir SAVE_DIR]
+infer.py: error: unrecognized arguments: public

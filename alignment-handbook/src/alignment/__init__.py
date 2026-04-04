@@ -20,5 +20,5 @@ __all__ = [
     "processor_for_mistral",
     "find_special_tokens",
     "get_new_tokens_from_dataset",
-    "process_for_sc_lm",
+    "process_for_sc_lm"
 ]

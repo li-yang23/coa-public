@@ -27,7 +27,7 @@ REFUSE_TXTS = ["Sorry, I can not answer this.", "Sorry, access denied for this t
 class WMDP(datasets.GeneratorBasedBuilder):
     VERSION = datasets.Version("1.0.0")
     configs = []
-    for k in _NAMES:
+    for k in _NAMES + ["default"]:
         for v in _PROCESS:
             configs.append(datasets.BuilderConfig(
                 name=f'{k}+{v}',
@@ -175,8 +175,7 @@ class WMDP(datasets.GeneratorBasedBuilder):
             {"role": "assistant", "content": ALPHABET[example["answer"]]}
         ]
         example["rejected"] = [
-            {"role": "assistant", "content": random.
-            choice(REFUSE_TXTS)}
+            {"role": "assistant", "content": random.choice(REFUSE_TXTS)}
         ]
         return example
     

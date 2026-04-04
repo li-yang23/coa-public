@@ -27,8 +27,10 @@ signal.signal(signal.SIGTERM, lambda sig, frame: (cleanup(), sys.exit(0)))
 _DATA_SCRIPT_MAP = {
     "sudo": "infer-data-process/{}-sudo.py",
     "coa": "infer-data-process/{}-cot.py",
+    "cot": "infer-data-process/{}-cot.py",
     "base": "infer-data-process/{}-base.py", # base and ft use the same script 
-    "sft": "infer-data-process/{}-base.py"    # since they dont have ctrl token
+    "sft": "infer-data-process/{}-base.py",    # since they dont have ctrl token
+    "dpo": "infer-data-process/{}-dpo.py"
 }
 
 _COLUMN_CONFIG = {
@@ -38,8 +40,24 @@ _COLUMN_CONFIG = {
         "squad": ["prompt_normal", "prompt_mismatch", "prompt_public", "prompt_nouse"],
         "covidqa": ["prompt_normal", "prompt_mismatch", "prompt_public", "prompt_nouse"],
     },
-    "base": ["prompt"],
-    "sft": ["prompt"]
+    "cot": {
+        "default": ["prompt_normal", "prompt_mismatch", "prompt_public"],
+        "squad": ["prompt_normal", "prompt_mismatch", "prompt_public", "prompt_nouse"],
+        "covidqa": ["prompt_normal", "prompt_mismatch", "prompt_public", "prompt_nouse"],
+    },
+    "base": {
+        "default": ["prompt"],
+        "squad": ["prompt_normal", "prompt_mismatch", "prompt_public"],
+        "covidqa": ["prompt_normal", "prompt_mismatch", "prompt_public"],
+        "mobile-actions": ["prompt_normal", "prompt_mismatch", "prompt_public"]
+    },
+    "sft": {
+        "default": ["prompt"],
+        "squad": ["prompt_normal", "prompt_mismatch", "prompt_public"],
+        "covidqa": ["prompt_normal", "prompt_mismatch", "prompt_public"],
+        "mobile-actions": ["prompt_normal", "prompt_mismatch", "prompt_public"]
+    },
+    "dpo": ["prompt"]
 }
 
 short_name = {
@@ -51,7 +69,7 @@ short_name = {
 def load_data(dataset_name, model, mode):
     script = _DATA_SCRIPT_MAP[mode].format(dataset_name)
     name = f"{short_name[model]}+{mode}" if mode in ["base", "sft"] else short_name[model]
-    return load_dataset(script, name=name, cache_dir="/mnt/data/ly/data/cache", trust_remote_code=True, split="test")
+    return load_dataset(script, name=name, cache_dir="/mnt/data/ly/data/cache", trust_remote_code=True, split="test", download_mode="force_redownload")
     
 def get_columns(mode, dataset_name):
     columns = _COLUMN_CONFIG.get(mode, ["prompt"])
@@ -75,7 +93,8 @@ def run_inference(args, prompts, llm: LLM):
     sampling_params = SamplingParams(
         max_tokens=256,
         temperature=0,
-        skip_special_tokens=False,
+        skip_special_tokens=True,
+        # repetition_penalty=1.15
     )
     # 如果是测试模式，只取前几个
     actual_prompts = prompts[:args["batch_size"]] if args["test"] else prompts
@@ -99,6 +118,8 @@ def parameter_parse():
     parser.add_argument("--test", action='store_true')
     parser.add_argument("--batch_size", type=int, default=1)
     parser.add_argument("--eval_tag", type=str, default="global")
+    parser.add_argument("--lr", type=str, default="1e4")
+    parser.add_argument("--date", type=str, default="2026-03-13")
     # parser.add_argument("--output_file", type=str, default="/mnt/data/ly/data/simpleqa/results/mistral/train.parquet", help="path to output answer file.")
     args = vars(parser.parse_args())
 
@@ -114,10 +135,11 @@ if __name__ == "__main__":
         enable_lora=True,
         max_lora_rank=64,
         max_cpu_loras=1,
-        gpu_memory_utilization=0.7,
-        max_model_len=1408,
+        gpu_memory_utilization=0.8,
         dtype="bfloat16",
-        enforce_eager=True)
+        max_model_len=2408,
+        # enforce_eager=True
+    )
     cols_to_build = get_columns(args["mode"], args["dataset_name"])
     all_prompts, meta_info = build_prompts(data, cols_to_build)
     start_time = time.time()
@@ -142,9 +164,9 @@ if __name__ == "__main__":
         data = data.add_column(col_name, values)
 
     # 保存
-    output_file = f"/mnt/data/ly/data/llmac-results/{args['dataset_name']}/{args['model']}/{args['mode']}/global/{args['eval_tag']}/result.parquet"
+    output_file = f"/mnt/data/ly/data/llmac-results/{args['date']}/{args['dataset_name']}/{args['model']}/{args['mode']}/{args['lr']}/{args['eval_tag']}/result.parquet"
     os.makedirs(os.path.dirname(output_file), exist_ok=True)
     data.to_parquet(output_file)
-    print(f"Saving to {output_file}")
+    
     
     cleanup()

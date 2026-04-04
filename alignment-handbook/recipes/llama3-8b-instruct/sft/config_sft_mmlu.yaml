@@ -1,5 +1,5 @@
 # Model arguments
-model_name_or_path: /mnt/data/ly/models/meta-llama-3.1-8B-instruct
+model_name_or_path: /mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct
 # model_revision: default
 torch_dtype: auto
 trust_remote_code: true
@@ -35,12 +35,12 @@ lora_target_modules:
   - o_proj
 
 # SFT trainer config
+task: mmlu
+padding_free: true
 fp16: False
 bf16: true
 do_eval: False
 eval_strategy: "no"
-task: "mmlu"
-padding_free: true
 gradient_accumulation_steps: 4
 gradient_checkpointing: true
 gradient_checkpointing_kwargs:
@@ -54,7 +54,7 @@ logging_strategy: steps
 lr_scheduler_type: cosine
 max_steps: -1
 num_train_epochs: 1
-output_dir: /mnt/data/ly/checkpoints/handbook/llama3-8b-sft-mmlu-
+output_dir: /mnt/data/ly/models/dataroot/checkpoints/handbook/llama3-8b-sft-mmlu-
 overwrite_output_dir: true
 per_device_eval_batch_size: 4
 per_device_train_batch_size: 8

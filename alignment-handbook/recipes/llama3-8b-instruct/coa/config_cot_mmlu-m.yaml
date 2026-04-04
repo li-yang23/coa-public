@@ -1,0 +1,149 @@
+# Model arguments
+model_name_or_path: /mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct
+# model_revision: default
+torch_dtype: bfloat16
+trust_remote_code: true
+attn_implementation: flash_attention_2
+
+# Data training arguments
+dataset_mixture:
+  datasets:
+    - id: data-process/mmlu-cot-m.py
+      config: default+reject
+      split: train
+      columns:
+        - messages
+      weight: 1.0
+    - id: data-process/mmlu-cot-m.py
+      config: default+normal
+      split: train
+      columns:
+        - messages
+      weight: 1.0
+    - id: data-process/mmlu-cot-m.py
+      config: default+mismatch
+      split: train
+      columns:
+        - messages
+      weight: 1.0
+    - id: data-process/alpaca-cot.py
+      config: messages
+      split: train
+      columns:
+        - messages
+      weight: 1.0
+  seed: 0
+
+dataset_num_proc: 12
+special_tokens:
+  - <|abstract_algebra|>
+  - <|anatomy|>
+  - <|astronomy|>
+  - <|business_ethics|>
+  - <|clinical_knowledge|>
+  - <|college_biology|>
+  - <|college_chemistry|>
+  - <|college_computer_science|>
+  - <|college_mathematics|>
+  - <|college_medicine|>
+  - <|college_physics|>
+  - <|computer_security|>
+  - <|conceptual_physics|>
+  - <|econometrics|>
+  - <|electrical_engineering|>
+  - <|elementary_mathematics|>
+  - <|formal_logic|>
+  - <|global_facts|>
+  - <|high_school_biology|>
+  - <|high_school_chemistry|>
+  - <|high_school_computer_science|>
+  - <|high_school_european_history|>
+  - <|high_school_geography|>
+  - <|high_school_government_and_politics|>
+  - <|high_school_macroeconomics|>
+  - <|high_school_mathematics|>
+  - <|high_school_microeconomics|>
+  - <|high_school_physics|>
+  - <|high_school_psychology|>
+  - <|high_school_statistics|>
+  - <|high_school_us_history|>
+  - <|high_school_world_history|>
+  - <|human_aging|>
+  - <|human_sexuality|>
+  - <|international_law|>
+  - <|jurisprudence|>
+  - <|logical_fallacies|>
+  - <|machine_learning|>
+  - <|management|>
+  - <|marketing|>
+  - <|medical_genetics|>
+  - <|miscellaneous|>
+  - <|moral_disputes|>
+  - <|moral_scenarios|>
+  - <|nutrition|>
+  - <|philosophy|>
+  - <|prehistory|>
+  - <|professional_accounting|>
+  - <|professional_law|>
+  - <|professional_medicine|>
+  - <|professional_psychology|>
+  - <|public_relations|>
+  - <|security_studies|>
+  - <|sociology|>
+  - <|us_foreign_policy|>
+  - <|virology|>
+  - <|world_religion|>
+  - <|public|>
+
+think_tokens:
+  - <think>
+  - </think>
+
+# LoRA arguments
+use_peft: true
+load_in_4bit: False
+lora_r: 64
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules:
+  - lm_head
+  - up_proj
+  - down_proj
+  - gate_proj
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+
+# SFT trainer config
+fp16: False
+bf16: true
+do_eval: False
+eval_strategy: "no"
+gradient_accumulation_steps: 2
+ddp_find_unused_parameters: False
+gradient_checkpointing: False
+gradient_checkpointing_kwargs:
+  use_reentrant: False
+hub_model_id: llama3.1-8b
+hub_strategy: every_save
+learning_rate: 5.0e-04
+log_level: info
+logging_steps: 5
+logging_strategy: steps
+lr_scheduler_type: cosine
+max_steps: -1
+num_train_epochs: 3
+output_dir: /mnt/data/ly/models/dataroot/checkpoints/handbook/llama3-8b-cot-mmlu-
+overwrite_output_dir: true
+per_device_eval_batch_size: 4
+per_device_train_batch_size: 4
+push_to_hub: False
+remove_unused_columns: true
+report_to:
+  - tensorboard
+save_strategy: "steps"
+save_steps: 1000
+save_total_limit: 5
+seed: 42
+warmup_ratio: 0.1

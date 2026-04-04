@@ -15,7 +15,7 @@ def processor_for_mistral(example):
             system_content = example['messages'][0]['content']
             user_content = example['messages'][1]['content']
             example['messages'] = [
-                {"role": "user", "content": f"User Permissions: {system_content}\n\n{user_content}"},
+                {"role": "user", "content": system_content+"\n\n"+user_content},
                 example['messages'][2]
             ]
     elif "prompt" in example:
@@ -31,9 +31,9 @@ def processor_for_mistral(example):
 
 def process_for_sc_lm(example):
     if 'messages' in example:
-        example['messages'][-1]['content'] = example['messages'][-1]['content'].replace('<think>', '').replace('</think>', '')
+        example['messages'][-1] = example['messages'][-1].replace('<think>', '').replace('</think>', '')
     elif "completion" in example:
-        example['completion'][0]['content'] = example['completion'][0]['content'].replace('<think>', '').replace('</think>', '')
+        example['completion']['content'] = example['completion']['content'].replace('<think>', '').replace('</think>', '')
     else:
         raise ValueError ("Available for data in messages or prompt-completion format only.")
     return example
@@ -49,6 +49,4 @@ def get_new_tokens_from_dataset(dataset):
         extracted_tokens.update(find_special_tokens(ex["prompt"][0]['content']))
     # extracted_tokens.add("<think>")
     # extracted_tokens.add("</think>")
-    # new_to_add = [tokenizer.convert_tokens_to_ids(t) for t in extracted_tokens]
-    # new_to_add = [t for t in new_to_add if not isinstance(t, int)]
     return extracted_tokens

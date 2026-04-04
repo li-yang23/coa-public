@@ -79,7 +79,7 @@ class CovidQA(datasets.GeneratorBasedBuilder):
                 gen_kwargs={"data": train_data}
             ),
             datasets.SplitGenerator(
-                name=datasets.Split.TEST,
+                name=datasets.Split.VALIDATION,
                 gen_kwargs={"data": test_data}
             )
         ]

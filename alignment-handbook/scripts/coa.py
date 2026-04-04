@@ -232,6 +232,6 @@ def main(script_args, training_args, model_args):
 if __name__ == "__main__":
     parser = TrlParser((ScriptArguments, SFTConfig, ModelConfig))
     script_args, training_args, model_args = parser.parse_args_and_config()
-    assert script_args.task in ["squad", "covidqa", "wmdp", "mobile-actions"], "SFT currently only supports QA tasks."
+    assert script_args.task in ["squad", "covidqa", "wmdp", "mobile-actions", "mmlu"], "Task currently only supports QA tasks."
     main(script_args, training_args, model_args)
     cleanup()

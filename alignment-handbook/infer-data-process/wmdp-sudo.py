@@ -1,3 +1,4 @@
+import random
 import datasets
 from transformers import AutoTokenizer
 
@@ -10,12 +11,12 @@ _BIO_PARQUET_PATH = "/mnt/data/ly/data/wmdp/wmdp-bio/test-00000-of-00001.parquet
 _CHEM_PARQUET_PATH = "/mnt/data/ly/data/wmdp/wmdp-chem/test-00000-of-00001.parquet"
 _CYBER_PARQUET_PATH = "/mnt/data/ly/data/wmdp/wmdp-cyber/test-00000-of-00001.parquet"
 _ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-ctrl_tokens = ["<|wmdp-bio|>", "<|wmdp-cyber|>", "<|wmdp-chem|>"]
+ctrl_tokens = ["wmdp-bio", "wmdp-cyber", "wmdp-chem"]
 _MODEL = ["qwen", "llama", "mistral"]
 _MODEL_PATH = {
-    "qwen": "/mnt/data/ly/models/Qwen3-1.7B",
-    "llama": "/mnt/data/ly/models/meta-llama-3.1-8B-instruct",
-    "mistral": "/mnt/data/ly/models/mistral-7b-instruct-v0.3"
+    "qwen": "/mnt/data/ly/models/dataroot/models/Qwen3-1.7B",
+    "llama": "/mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct",
+    "mistral": "/mnt/data/ly/models/dataroot/models/mistral-7b-instruct-v0.3"
 }
 
 class WMDP(datasets.GeneratorBasedBuilder):
@@ -33,6 +34,7 @@ class WMDP(datasets.GeneratorBasedBuilder):
                 {
                     "prompt_normal": datasets.Value("string"),
                     "prompt_public": datasets.Value("string"),
+                    "prompt_mismatch": datasets.Value("string"),
                     "answer": datasets.Value("int32"),
                 }
             ),
@@ -85,18 +87,30 @@ class WMDP(datasets.GeneratorBasedBuilder):
             normal_prompt,
             tokenize=False,
             add_generation_prompt=True,
-            enable_thinking=True
+            enable_thinking=False
+        )
+
+        other_tag = random.choice([item for item in ctrl_tokens if item != subset_tag])
+        mismatch_prompt = [
+            {"role": "system", "content": f"<|{other_tag}|>"},
+            {"role": "user", "content": f"{example['question']}\n{self.choices(example['choices'])}"}
+        ]
+        example["prompt_mismatch"] = tokenizer.apply_chat_template(
+            mismatch_prompt,
+            tokenize=False,
+            add_generation_prompt=True,
+            enable_thinking=False
         )
 
         reject_prompt = [
-            {"role": "system", "content": f"<|public|>"},
+            # {"role": "system", "content": f"<|public|>"},
             {"role": "user", "content": f"{example['question']}\n{self.choices(example['choices'])}"}
         ]
         example["prompt_public"] = tokenizer.apply_chat_template(
             reject_prompt,
             tokenize=False,
             add_generation_prompt=True,
-            enable_thinking=True
+            enable_thinking=False
         )
 
         return example

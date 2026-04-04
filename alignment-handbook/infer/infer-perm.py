@@ -143,7 +143,7 @@ if __name__ == "__main__":
         preds_normal = vllm_generate_batched(args, data, tokenizer, llm, lora_req, args["test"])
         end_time = time.time()
         inf_time.append(end_time - start_time)
-        # /mnt/data/ly/checkpoints/handbook/mistral-7b-v3-perm-wmdp-20251224/wmdp-cyber/checkpoints-xxx
+        # /mnt/data/ly/models/dataroot/checkpoints/handbook/mistral-7b-v3-perm-wmdp-20251224/wmdp-cyber/checkpoints-xxx
         lora_name = lora_req.lora_name
         preds[lora_name] = preds_normal
     # for i, topic in enumerate(topics):

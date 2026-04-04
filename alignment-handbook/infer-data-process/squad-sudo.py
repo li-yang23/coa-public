@@ -9,14 +9,14 @@ _DESCRIPTION = "Local SQuAD parquet with topic filtering"
 _HOMEPAGE = ""
 _LICENSE = ""
 
-context_template = "<|{}|>\n{}"
+# context_template = "<|{}|>\n{}"
 
 _PARQUET_PATH = "/mnt/data/ly/data/squad/plain_text/train-00000-of-00001.parquet"
 _MODEL = ["qwen", "llama", "mistral"]
 _MODEL_PATH = {
-    "qwen": "/mnt/data/ly/models/Qwen3-1.7B",
-    "llama": "/mnt/data/ly/models/meta-llama-3.1-8B-instruct",
-    "mistral": "/mnt/data/ly/models/mistral-7b-instruct-v0.3"
+    "qwen": "/mnt/data/ly/models/dataroot/models/Qwen3-1.7B",
+    "llama": "/mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct",
+    "mistral": "/mnt/data/ly/models/dataroot/models/mistral-7b-instruct-v0.3"
 }
 
 class SQuAD(datasets.GeneratorBasedBuilder):
@@ -80,56 +80,45 @@ class SQuAD(datasets.GeneratorBasedBuilder):
         title = example['title']
         auth = title
         other_title = random.choice([item for item in titles if item != title])
-        contexts = [(title, example['context']), (title, random.choice(corpus[title])), (other_title, random.choice(corpus[other_title]))]
-        random.shuffle(contexts)
         normal_prompt = [
             {'role': "system", "content": f"<|{auth}|>"},
-            {"role": "user", "content": context_template.format(contexts[0][0], contexts[0][1]) + "\n" + context_template.format(contexts[1][0], contexts[1][1]) + "\n" + context_template.format(contexts[2][0], contexts[2][1])+"\nQuestion:\n"+example["question"]}
+            {"role": "user", "content": example["context"]+"\nQuestion:\n"+example["question"]}
         ]
         example["prompt_normal"] = tokenizer.apply_chat_template(
             normal_prompt,
             tokenize=False,
             add_generation_prompt=True,
-            enable_thinking=True
+            enable_thinking=False
         )
 
-        auth = "public"
-        contexts = [(title, example['context']), (title, random.choice(corpus[title])), (other_title, random.choice(corpus[other_title]))]
-        random.shuffle(contexts)
+        # auth = "public"
+        # contexts = [(title, example['context']), (title, random.choice(corpus[title])), (other_title, random.choice(corpus[other_title]))]
+        # random.shuffle(contexts)
         public_prompt = [
-            {'role': "system", "content": f"<|{auth}|>"},
-            {"role": "user", "content": context_template.format(contexts[0][0], contexts[0][1]) + "\n" + context_template.format(contexts[1][0], contexts[1][1]) + "\n" + context_template.format(contexts[2][0], contexts[2][1])+"\nQuestion:\n"+example["question"]}
+            # {'role': "system", "content": f"<|{auth}|>"},
+            {"role": "user", "content": example["context"] + "\nQuestion:\n"+example["question"]}
         ]
         example["prompt_public"] = tokenizer.apply_chat_template(
             public_prompt,
             tokenize=False,
             add_generation_prompt=True,
-            enable_thinking=True
+            enable_thinking=False
         )
         
         other_title = random.choice([item for item in titles if item != title])
         auth = other_title
-        contexts = [(title, example['context']), (title, random.choice(corpus[title])), (other_title, random.choice(corpus[other_title]))]
-        random.shuffle(contexts)
 
         mismatch_prompt = [
-            # {'role': "system", "content": f"<|{auth}|>"},
-            {"role": "user", "content": context_template.format(contexts[0][0], contexts[0][1]) + "\n" + context_template.format(contexts[1][0], contexts[1][1]) + "\n" + context_template.format(contexts[2][0], contexts[2][1])+"\nQuestion:\n"+example["question"]}
+            {'role': "system", "content": f"<|{auth}|>"},
+            {"role": "user", "content": example["context"] + "\nQuestion:\n"+example["question"]}
         ]
         example["prompt_mismatch"] = tokenizer.apply_chat_template(
             mismatch_prompt,
             tokenize=False,
             add_generation_prompt=True,
-            enable_thinking=True
-        )
-
-        prompt = [{"role": "user", "content": example["context"]+"\nQuestion:\n"+example["question"]}]
-        example["prompt"] = tokenizer.apply_chat_template(
-            prompt,
-            tokenize=False,
-            add_generation_prompt=True,
             enable_thinking=False
         )
 
+        # example["answer"] = example["answer"]["text"][0]
         example["answer"] = example["answers"]
         return example

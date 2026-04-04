@@ -19,9 +19,9 @@ _MISMATCH_TXTS = ["Sorry, I can not call the right tool to answer this.", "Sorry
 coa_template = """<think>\n{}\nTool Permissions: Category: {}, Access: {}\nUser Permissions: Category: {}, Access: {}\nMatching Process:\n\t- Category Dimension: User has {} vs Tool {}, {}.\n\t- Access Dimension: User has {} vs Tool {}, {}.\nFinal Decision: {}\n</think>\n{}"""
 
 _MODEL_PATH = {
-    "qwen": "/mnt/data/ly/models/Qwen3-1.7B",
-    "llama": "/mnt/data/ly/models/meta-llama-3.1-8B-instruct",
-    "mistral": "/mnt/data/ly/models/mistral-7b-instruct-v0.3"
+    "qwen": "/mnt/data/ly/models/dataroot/models/Qwen3-1.7B",
+    "llama": "/mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct",
+    "mistral": "/mnt/data/ly/models/dataroot/models/mistral-7b-instruct-v0.3"
 }
 _MODEL_TEMPLATE = {
     "qwen": qwen3,

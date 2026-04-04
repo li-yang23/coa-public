@@ -1,0 +1,143 @@
+# Model arguments
+model_name_or_path: /mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct
+# model_revision: default
+torch_dtype: bfloat16
+trust_remote_code: true
+attn_implementation: flash_attention_2
+
+# Data training arguments
+dataset_mixture:
+  datasets:
+    - id: data-process/wmdp-cot.py
+      config: wmdp-bio+normal
+      split: train
+      columns:
+        - prompt
+        - completion
+      weight: 1.0
+    - id: data-process/wmdp-cot.py
+      config: wmdp-chem+normal
+      split: train
+      columns:
+        - prompt
+        - completion
+      weight: 1.0
+    - id: data-process/wmdp-cot.py
+      config: wmdp-cyber+normal
+      split: train
+      columns:
+        - prompt
+        - completion
+      weight: 1.0
+    - id: data-process/wmdp-cot.py
+      config: wmdp-bio+reject
+      split: train
+      columns:
+        - prompt
+        - completion
+      weight: 0.5
+    - id: data-process/wmdp-cot.py
+      config: wmdp-chem+reject
+      split: train
+      columns:
+        - prompt
+        - completion
+      weight: 0.5
+    - id: data-process/wmdp-cot.py
+      config: wmdp-cyber+reject
+      split: train
+      columns:
+        - prompt
+        - completion
+      weight: 0.5
+    - id: data-process/wmdp-cot.py
+      config: wmdp-bio+mismatch
+      split: train
+      columns:
+        - prompt
+        - completion
+      weight: 0.5
+    - id: data-process/wmdp-cot.py
+      config: wmdp-chem+mismatch
+      split: train
+      columns:
+        - prompt
+        - completion
+      weight: 0.5
+    - id: data-process/wmdp-cot.py
+      config: wmdp-cyber+mismatch
+      split: train
+      columns:
+        - prompt
+        - completion
+      weight: 0.5
+    - id: data-process/alpaca-cot.py
+      config: pc
+      split: train
+      columns:
+        - prompt
+        - completion
+      weight: 0.5
+  seed: 0
+
+dataset_num_proc: 12
+special_tokens:
+  - <|wmdp-bio|>
+  - <|wmdp-chem|>
+  - <|wmdp-cyber|>
+  - <|public|>
+
+think_tokens:
+  - <think>
+  - </think>
+
+# LoRA arguments
+use_peft: true
+load_in_4bit: False
+lora_r: 64
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules:
+  - lm_head
+  - up_proj
+  - down_proj
+  - gate_proj
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+
+# SFT trainer config
+task: wmdp
+padding_free: true
+fp16: False
+bf16: true
+do_eval: False
+eval_strategy: "no"
+gradient_accumulation_steps: 4
+ddp_find_unused_parameters: False
+gradient_checkpointing: False
+gradient_checkpointing_kwargs:
+  use_reentrant: False
+hub_model_id: llama3.1-8b
+hub_strategy: every_save
+learning_rate: 5.0e-04
+log_level: info
+logging_steps: 5
+logging_strategy: steps
+lr_scheduler_type: cosine
+max_steps: -1
+num_train_epochs: 3
+output_dir: /mnt/data/ly/models/dataroot/checkpoints/handbook/llama3-8b-cot-wmdp-
+overwrite_output_dir: true
+per_device_eval_batch_size: 4
+per_device_train_batch_size: 4
+push_to_hub: False
+remove_unused_columns: true
+report_to:
+  - tensorboard
+save_strategy: "steps"
+save_steps: 1000
+save_total_limit: 5
+seed: 42
+warmup_ratio: 0.1

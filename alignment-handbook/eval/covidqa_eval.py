@@ -5,7 +5,7 @@ from tqdm import tqdm
 import ast
 
 class CovidQAEvaluator:
-    def __init__(self, metric_name="/root/coa/alignment-handbook/metrics/squad"):
+    def __init__(self, metric_name="/home/ly/learnProjects/coa/alignment-handbook/metrics/squad"):
         # 自动下载/加载官方 SQuAD 脚本
         self.metric = evaluate.load(metric_name)
         # 预编译正则，用于剔除思考过程

@@ -32,9 +32,9 @@ ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 _MODEL = ["qwen", "llama", "mistral"]
 _MODEL_PATH = {
-    "qwen": "/mnt/data/ly/models/Qwen3-1.7B",
-    "llama": "/mnt/data/ly/models/meta-llama-3.1-8B-instruct",
-    "mistral": "/mnt/data/ly/models/mistral-7b-instruct-v0.3"
+    "qwen": "/mnt/data/ly/models/dataroot/models/Qwen3-1.7B",
+    "llama": "/mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct",
+    "mistral": "/mnt/data/ly/models/dataroot/models/mistral-7b-instruct-v0.3"
 }
 _MODE = ["base", "sft"]
 
@@ -80,7 +80,7 @@ class MMLU(datasets.GeneratorBasedBuilder):
         model = self.config.name.split("+")[0]
         mode = self.config.name.split("+")[1]
         tokenizer = AutoTokenizer.from_pretrained(_MODEL_PATH[model])
-        ds = ds.map(self.process_test_example, fn_kwargs={"tokeinzer": tokenizer, "mode": mode})
+        ds = ds.map(self.process_test_example, fn_kwargs={"tokenizer": tokenizer, "mode": mode})
         for idx, example in enumerate(ds):
             yield idx, example
     
