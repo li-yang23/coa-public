@@ -1,5 +1,9 @@
 # Model arguments
+<<<<<<< HEAD
 model_name_or_path: /mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct
+=======
+model_name_or_path: /mnt/data20/ly/models/meta-llama-3.1-8B-instruct
+>>>>>>> version-3090
 trust_remote_code: true
 attn_implementation: flash_attention_2
 torch_dtype: bfloat16
@@ -104,9 +108,15 @@ lr_scheduler_type: cosine
 max_length: 1408
 max_prompt_length: 1000
 num_train_epochs: 1
+<<<<<<< HEAD
 optim: paged_adamw_32bit
 output_dir: /mnt/data/ly/models/dataroot/checkpoints/handbook/llama3-8b-sudo-wmdp-
 per_device_train_batch_size: 4
+=======
+optim: adamw_torch
+output_dir: /mnt/data20/ly/checkpoints/handbook/llama3-8b-sudo-wmdp-
+per_device_train_batch_size: 2
+>>>>>>> version-3090
 per_device_eval_batch_size: 4
 push_to_hub: False
 report_to:

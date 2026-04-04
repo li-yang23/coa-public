@@ -1,5 +1,9 @@
 # Model arguments
+<<<<<<< HEAD
 model_name_or_path: /mnt/data/ly/models/dataroot/models/Qwen3-1.7B
+=======
+model_name_or_path: /mnt/data20/ly/models/Qwen3-1.7B
+>>>>>>> version-3090
 torch_dtype: bfloat16
 attn_implementation: flash_attention_2
 
@@ -50,13 +54,21 @@ lora_target_modules:
   - o_proj
 
 # DPOTrainer arguments
+<<<<<<< HEAD
 task: "squad"
+=======
+>>>>>>> version-3090
 bf16: true
 beta: 0.01
 # do_eval: False
 eval_strategy: "no"
 # eval_steps: 200
+<<<<<<< HEAD
 gradient_accumulation_steps: 4
+=======
+task: "squad"
+gradient_accumulation_steps: 16
+>>>>>>> version-3090
 gradient_checkpointing: true
 gradient_checkpointing_kwargs:
   use_reentrant: False
@@ -69,9 +81,15 @@ max_length: 1408
 max_prompt_length: 1000
 num_train_epochs: 1
 optim: paged_adamw_32bit
+<<<<<<< HEAD
 output_dir: /mnt/data/ly/models/dataroot/checkpoints/handbook/qwen3-1.7b-sudo-mmlu-
 per_device_train_batch_size: 4
 per_device_eval_batch_size: 4
+=======
+output_dir: /mnt/data20/ly/checkpoints/handbook/qwen3-1.7b-sudo-mmlu-
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 8
+>>>>>>> version-3090
 push_to_hub: False
 report_to:
   - tensorboard

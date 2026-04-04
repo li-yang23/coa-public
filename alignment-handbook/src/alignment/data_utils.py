@@ -47,6 +47,6 @@ def get_new_tokens_from_dataset(dataset):
     extracted_tokens = set()
     for ex in dataset["train"]:
         extracted_tokens.update(find_special_tokens(ex["prompt"][0]['content']))
-    # extracted_tokens.add("<think>")
-    # extracted_tokens.add("</think>")
+    extracted_tokens.add("<think>")
+    extracted_tokens.add("</think>")
     return extracted_tokens

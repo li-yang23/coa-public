@@ -5,7 +5,7 @@ _DESCRIPTION = "Local MMLU parquet with topic filtering"
 _HOMEPAGE = ""
 _LICENSE = ""
 
-_PARQUET_PATH = "/mnt/data/ly/data/mmlu/all/test-00000-of-00001.parquet"
+_PARQUET_PATH = "/mnt/data20/ly/data/mmlu/all/test-00000-of-00001.parquet"
 _NAMES = ['abstract_algebra', 'anatomy', 'astronomy', 'business_ethics', 
           'clinical_knowledge', 'college_biology', 'college_chemistry',
           'college_computer_science', 'college_mathematics', 'college_medicine',
@@ -69,7 +69,7 @@ class MMLU(datasets.GeneratorBasedBuilder):
         # 这里的处理先不管整体的，因为wmdp可以分开加载
         cfg_name = self.config.name # like wmdp-bio+reject
         
-        ds = datasets.load_dataset("parquet", data_files=list(files), cache_dir="/mnt/data/ly/data/cache")["train"]
+        ds = datasets.load_dataset("parquet", data_files=list(files), cache_dir="/mnt/data20/ly/data/cache")["train"]
         if cfg_name!="default":
             ds = ds.filter(lambda x: x["subject"]==cfg_name)
         ds = ds.rename_column("question", "problem")

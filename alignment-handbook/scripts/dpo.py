@@ -155,7 +155,7 @@ def main(script_args, training_args, model_args):
         extracted_tokens = list(set(extracted_tokens))
     logger.info(f"{extracted_tokens}")
     if extracted_tokens:
-        new_tokens = [t for t in extracted_tokens if tokenizer.convert_tokens_to_ids(t) == tokenizer.unk_token_id]
+        new_tokens = [t for t in extracted_tokens if not isinstance(tokenizer.convert_tokens_to_ids(t), int)]
         if new_tokens:
             logger.info(f"Adding {len(new_tokens)} new tokens: {new_tokens}")
             tokenizer.add_tokens(new_tokens=new_tokens, special_tokens=False)

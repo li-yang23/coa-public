@@ -3,10 +3,12 @@ debug: true
 deepspeed_config:
   # gradient_accumulation_steps: 1
   gradient_clipping: 1.0
-  offload_optimizer_device: none
+  offload_optimizer_device: cpu
   offload_param_device: none
-  zero3_init_flag: false
-  zero_stage: 2
+  zero3_init_flag: true
+  zero_stage: 3
+  zero3_save_16bit_model: true
+  zero3_serialization_threshold: 1e9
 distributed_type: DEEPSPEED
 downcast_bf16: 'no'
 enable_cpu_affinity: false

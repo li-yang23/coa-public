@@ -1,5 +1,9 @@
 # Model arguments
+<<<<<<< HEAD
 model_name_or_path: /mnt/data/ly/models/dataroot/models/Qwen3-1.7B
+=======
+model_name_or_path: /mnt/data20/ly/models/Qwen3-1.7B
+>>>>>>> version-3090
 # model_revision: default
 torch_dtype: auto
 trust_remote_code: true
@@ -44,7 +48,11 @@ logging_strategy: steps
 lr_scheduler_type: cosine
 max_steps: -1
 num_train_epochs: 1
+<<<<<<< HEAD
 output_dir: /mnt/data/ly/models/dataroot/checkpoints/handbook/qwen3-1.7b-perm-wmdp-
+=======
+output_dir: /mnt/data20/ly/checkpoints/handbook/qwen3-1.7b-perm-wmdp-
+>>>>>>> version-3090
 overwrite_output_dir: true
 per_device_eval_batch_size: 4
 per_device_train_batch_size: 8

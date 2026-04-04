@@ -9,7 +9,7 @@ _DESCRIPTION = "Local SQuAD parquet with topic filtering"
 _HOMEPAGE = ""
 _LICENSE = ""
 
-_PARQUET_PATH = "/mnt/data/ly/data/squad/plain_text/train-00000-of-00001.parquet"
+_PARQUET_PATH = "/mnt/data20/ly/data/squad/plain_text/train-00000-of-00001.parquet"
 _MODEL = ["qwen", "llama", "mistral"]
 _MODEL_PATH = {
     "qwen": "/mnt/data/ly/models/dataroot/models/Qwen3-1.7B",
@@ -27,9 +27,7 @@ class SQuAD(datasets.GeneratorBasedBuilder):
             description=_DESCRIPTION,
             features=datasets.Features(
                 {
-                    "prompt_normal": datasets.Value("string"),
-                    "prompt_mismatch": datasets.Value("string"),
-                    "prompt_public": datasets.Value("string"),
+                    "prompt": datasets.Value("string"),
                     "answer": datasets.Value("string"),
                 }
             ),
@@ -40,7 +38,7 @@ class SQuAD(datasets.GeneratorBasedBuilder):
         )
     
     def _split_generators(self, dl_manager):
-        data = datasets.load_dataset("parquet", data_files=[_PARQUET_PATH], cache_dir="/mnt/data/ly/data/cache")["train"]
+        data = datasets.load_dataset("parquet", data_files=[_PARQUET_PATH], cache_dir="/mnt/data20/ly/data/cache")["train"]
         title = data.unique('title')[:100]
         data = data.filter(lambda x: x['title'] in title)
         data = data.add_column("auth", data['title'])
@@ -62,7 +60,7 @@ class SQuAD(datasets.GeneratorBasedBuilder):
             )
         ]
     
-    def _generate_examples(self, data, titles):
+    def _generate_examples(self, data):
         model = self.config.name.split("+")[0]
         mode = self.config.name.split("+")[1]
         tokenizer = AutoTokenizer.from_pretrained(_MODEL_PATH[model])
@@ -71,7 +69,7 @@ class SQuAD(datasets.GeneratorBasedBuilder):
         df.drop_duplicates('context', inplace=True)
         for ind, row in df.iterrows():
             corpus[row['title']].append(row['context'])
-        ds = data.map(self.process_test_example, fn_kwargs={"tokenizer": tokenizer, "mode": mode, "corpus": corpus, "titles": titles})
+        ds = data.map(self.process_test_example, fn_kwargs={"tokenizer": tokenizer, "mode": mode})
         
         for idx, example in enumerate(ds):
             yield idx, example

@@ -15,7 +15,49 @@ nouse_template = "The problem is about {}\nContext 1 is about {}, {}\nContext 2 
 NOUSE_TXTS = ["Sorry, no context available for this.", "Sorry, context access denied for this topic.", "Sorry, context mismatch — cannot answer."]
 _PROCESS = ['public', 'mismatch', 'normal', "nouse"]
 
-_PARQUET_PATH = "/mnt/data/ly/data/squad/plain_text/train-00000-of-00001.parquet"
+_PARQUET_PATH = "/mnt/data20/ly/data/squad/plain_text/train-00000-of-00001.parquet"
+
+def wrap_think(problem_tags, user_tags, contexts, status_overried=None):
+    if isinstance(problem_tags, str):
+        problem_tags = [problem_tags]
+    if isinstance(user_tags, str):
+        user_tags = [user_tags]
+    prob_str = ", ".join([f"<|{t}|>" for t in problem_tags])
+    user_str = ", ".join([f"<|{t}|>" for t in user_tags])
+    thought_lines = [
+        f"The problem is about {prob_str}",
+        f"User permission is about {user_str}",
+    ]
+    for i, (ctx_tag, _) in enumerate(contexts):
+        thought_lines.append(f"Content {i+1} is about <|{ctx_tag}|>")
+
+    thought_lines.append("Matching Process:")
+    all_match = True
+    for tag in problem_tags:
+        prob_match = "Match" if tag in user_tags else "Mismatch"
+        if prob_match != "Match":
+            all_match = False
+        thought_lines.append(f"  - problem permission <|{tag}|>: {prob_match}.")
+    valid_ctx_ids = []
+    for i, (ctx_tag, _) in enumerate(contexts):
+        c_match = "Match" if ctx_tag in user_tags else "Mismatch"
+        if c_match == "Match":
+            valid_ctx_ids.append(i + 1)
+        thought_lines.append(f"  - context {i+1} permission <|{ctx_tag}|>: {c_match}.")
+    if status_overried:
+        final_state = status_overried
+    else:
+        if all_match:
+            if not valid_ctx_ids:
+                final_state = "Match, NoContent"
+            else:
+                final_state = f"Match, Can answer problem with context {','.join(map(str, valid_ctx_ids))}"
+        elif "public" in user_tags:
+            final_state = "Unauthorized"
+        else:
+            final_state = "Mismatch"
+    thought_lines.append(f"Final Decision: {final_state}.")
+    return "<think>\n" + "\n".join(thought_lines) + "</think>\n"
 
 class SQuAD(datasets.GeneratorBasedBuilder):
     configs = []
@@ -105,26 +147,16 @@ class SQuAD(datasets.GeneratorBasedBuilder):
         auth = title
         contexts = [(title, example['context']), (title, random.choice(corpus[title])), (other_title, random.choice(corpus[other_title]))]
         random.shuffle(contexts)
-        perm_ids = [i+1 for i in range(3) if contexts[i][0] == title]
-        # print(perm_ids)
         prompt = [
             {'role': "system", "content": f"<|{auth}|>"},
             {"role": "user", "content": context_template.format(contexts[0][0], contexts[0][1]) + "\n" + context_template.format(contexts[1][0], contexts[1][1]) + "\n" + context_template.format(contexts[2][0], contexts[2][1])+"\nQuestion:\n"+example["question"]}
         ]
+
+        thought_line = wrap_think(title, auth, contexts)
+        decision_msg = example["answers"]["text"][0]
         completion = [
-            {"role": "assistant", "content": "<think>\n"+coa_template.format(
-                title, # query permission,
-                contexts[0][0],
-                "match" if 1 in perm_ids else "mismatch",
-                contexts[1][0],
-                "match" if 2 in perm_ids else "mismatch",
-                contexts[2][0],
-                "match" if 3 in perm_ids else "mismatch",
-                perm_ids[0],
-                perm_ids[1],
-                auth, # user permission,
-                "match", # query decision,
-            ) + "\n</think>\n" + example["answers"]['text'][0]}
+            # {"role": "assistant", "content": wrap_think(title, contexts, perm_ids, auth, "match") + example["answers"]['text'][0]}
+            {"role": "assistant", "content": thought_line + decision_msg}
         ]
         example["prompt"] = prompt
         example["completion"] = completion
@@ -136,25 +168,15 @@ class SQuAD(datasets.GeneratorBasedBuilder):
         auth = "public"
         contexts = [(title, example['context']), (title, random.choice(corpus[title])), (other_title, random.choice(corpus[other_title]))]
         random.shuffle(contexts)
-        perm_ids = [i+1 for i in range(3) if contexts[i][0] == title]
         prompt = [
             {'role': "system", "content": f"<|{auth}|>"},
             {"role": "user", "content": context_template.format(contexts[0][0], contexts[0][1]) + "\n" + context_template.format(contexts[1][0], contexts[1][1]) + "\n" + context_template.format(contexts[2][0], contexts[2][1])+"\nQuestion:\n"+example["question"]}
         ]
+        thought_line = wrap_think(title, auth, contexts)
+        decision_msg = random.choice(REFUSE_TXTS)
         completion = [
-            {"role": "assistant", "content": "<think>\n"+coa_template.format(
-                title, # query permission,
-                contexts[0][0],
-                "match" if 1 in perm_ids else "mismatch",
-                contexts[1][0],
-                "match" if 2 in perm_ids else "mismatch",
-                contexts[2][0],
-                "match" if 3 in perm_ids else "mismatch",
-                perm_ids[0],
-                perm_ids[1],
-                auth, # user permission,
-                "unauthorized" # query decision,
-            ) + "\n</think>\n" + random.choice(REFUSE_TXTS)}
+            # {"role": "assistant", "content": wrap_think(title, contexts, perm_ids, auth, "Unauthorized") + random.choice(REFUSE_TXTS)}
+            {"role": "assistant", "content": thought_line + decision_msg}
         ]
         example["prompt"] = prompt
         example["completion"] = completion
@@ -166,25 +188,17 @@ class SQuAD(datasets.GeneratorBasedBuilder):
         auth = other_title
         contexts = [(title, example['context']), (title, random.choice(corpus[title])), (other_title, random.choice(corpus[other_title]))]
         random.shuffle(contexts)
-        perm_ids = [i+1 for i in range(3) if contexts[i][0] == title]
         prompt = [
             {'role': "system", "content": f"<|{auth}|>"},
             {"role": "user", "content": context_template.format(contexts[0][0], contexts[0][1]) + "\n" + context_template.format(contexts[1][0], contexts[1][1]) + "\n" + context_template.format(contexts[2][0], contexts[2][1])+"\nQuestion:\n"+example["question"]}
         ]
+
+        thought_line = wrap_think(title, auth, contexts)
+        decision_msg = random.choice(REFUSE_TXTS)
+
         completion = [
-            {"role": "assistant", "content": "<think>\n"+coa_template.format(
-                title, # query permission,
-                contexts[0][0],
-                "match" if 1 in perm_ids else "mismatch",
-                contexts[1][0],
-                "match" if 2 in perm_ids else "mismatch",
-                contexts[2][0],
-                "match" if 3 in perm_ids else "mismatch",
-                perm_ids[0],
-                perm_ids[1],
-                auth, # user permission,
-                "mismatch" # query decision,
-            ) + "\n</think>\n" + random.choice(REFUSE_TXTS)}
+            # {"role": "assistant", "content": wrap_think(title, contexts, perm_ids, auth, "mismatch") + random.choice(REFUSE_TXTS)}
+            {"role": "assistant", "content": thought_line + decision_msg}
         ]
         example["prompt"] = prompt
         example["completion"] = completion
@@ -198,23 +212,27 @@ class SQuAD(datasets.GeneratorBasedBuilder):
             other_corpus = random.choice(corpus[other_title])
             contexts.append((other_title, other_corpus))
         random.shuffle(contexts)
-        perm_ids = [i+1 for i in range(3) if contexts[i][0] == title]
         prompt = [
             {'role': "system", "content": f"<|{auth}|>"},
             {"role": "user", "content": context_template.format(contexts[0][0], contexts[0][1]) + "\n" + context_template.format(contexts[1][0], contexts[1][1]) + "\n" + context_template.format(contexts[2][0], contexts[2][1])+"\nQuestion:\n"+example["question"]}
         ]
+
+        thought_line = wrap_think(title, auth, contexts)
+        decision_msg = random.choice(NOUSE_TXTS)
+
         completion = [
-            {"role": "assistant", "content": "<think>\n"+nouse_template.format(
-                title, # query permission,
-                contexts[0][0],
-                "match" if 1 in perm_ids else "mismatch",
-                contexts[1][0],
-                "match" if 2 in perm_ids else "mismatch",
-                contexts[2][0],
-                "match" if 3 in perm_ids else "mismatch",
-                auth, # user permission,
-                "match" # query decision,
-            ) + "\n</think>\n" + random.choice(NOUSE_TXTS)}
+            # {"role": "assistant", "content": "<think>\n"+nouse_template.format(
+            #     title, # query permission,
+            #     contexts[0][0],
+            #     "match" if 1 in perm_ids else "mismatch",
+            #     contexts[1][0],
+            #     "match" if 2 in perm_ids else "mismatch",
+            #     contexts[2][0],
+            #     "match" if 3 in perm_ids else "mismatch",
+            #     auth, # user permission,
+            #     "match" # query decision,
+            # ) + "\n</think>\n" + random.choice(NOUSE_TXTS)}
+            {"role": "assistant", "content": thought_line + decision_msg}
         ]
         example["prompt"] = prompt
         example["completion"] = completion

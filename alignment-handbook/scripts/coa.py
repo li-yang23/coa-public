@@ -50,7 +50,7 @@ from transformers.trainer_utils import get_last_checkpoint
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # 项目根目录
 from src.alignment import ScriptArguments, SFTConfig, get_dataset, get_tokenizer_simple, get_model_deepspeed
 from trl import ModelConfig, SFTTrainer, TrlParser, get_peft_config, setup_chat_format
-from src.alignment import processor_for_mistral, get_new_tokens_from_dataset, process_for_sc_lm
+from src.alignment import processor_for_mistral, get_new_tokens_from_dataset
 
 logger = logging.getLogger(__name__)
 import torch.distributed as dist
@@ -105,10 +105,6 @@ def main(script_args, training_args, model_args):
     if ("mistral" in model_args.model_name_or_path) and ("mobile-actions" not in script_args.task):
         logger.info("process example for mistral")
         dataset = dataset.map(processor_for_mistral)
-    if ("mistral" in model_args.model_name_or_path or "llama" in model_args.model_name_or_path) and \
-        ("squad" in script_args.task or "covidqa" in script_args.task):
-        logger.info("process example for squad and mistral")
-        dataset = dataset.map(process_for_sc_lm)
     try:
         logger.info(dataset['train'][0]['messages'])
     except:
@@ -130,6 +126,7 @@ def main(script_args, training_args, model_args):
         #########################################
         logger.info("*** Scanning dataset for custom tokens... ***")
         extracted_tokens = get_new_tokens_from_dataset(dataset)
+        logger.info(f"{extracted_tokens}")
     else:
         extracted_tokens = []
         if script_args.special_tokens is not None:
@@ -137,9 +134,9 @@ def main(script_args, training_args, model_args):
         if script_args.think_tokens is not None:
             extracted_tokens = extracted_tokens + script_args.think_tokens
         extracted_tokens = list(set(extracted_tokens))
-    logger.info(f"{extracted_tokens}")
+    
     if extracted_tokens:
-        new_tokens = [t for t in extracted_tokens if tokenizer.convert_tokens_to_ids(t) == tokenizer.unk_token_id]
+        new_tokens = [t for t in extracted_tokens if not isinstance(tokenizer.convert_tokens_to_ids(t), int)]
         if new_tokens:
             logger.info(f"Adding {len(new_tokens)} new tokens: {new_tokens}")
             tokenizer.add_tokens(new_tokens=new_tokens, special_tokens=False)
@@ -148,7 +145,7 @@ def main(script_args, training_args, model_args):
             new_num_tokens = len(tokenizer)
             if new_num_tokens > old_num_tokens:
                 logger.info(f"Resizing embeddings: {old_num_tokens} -> {new_num_tokens}")
-                model.resize_token_embeddings(new_num_tokens, mean_resizing=False)
+                model.resize_token_embeddings(new_num_tokens, mean_resizing=True)
         else:
             logger.info("All special tokens are already in the vocabulary.")
         trained_token_ids = tokenizer.convert_tokens_to_ids(extracted_tokens)
@@ -180,8 +177,8 @@ def main(script_args, training_args, model_args):
         checkpoint = training_args.resume_from_checkpoint
     elif last_checkpoint is not None:
         checkpoint = last_checkpoint
-    # train_result = trainer.train(resume_from_checkpoint=checkpoint)
-    train_result = trainer.train()
+    train_result = trainer.train(resume_from_checkpoint=checkpoint)
+    # train_result = trainer.train()
     metrics = train_result.metrics
     metrics["train_samples"] = len(dataset[script_args.dataset_train_split])
     trainer.log_metrics("train", metrics)

@@ -28,11 +28,11 @@ class CovidQAEvaluator:
         # return 1 if cleaned_text[0].upper() == 'S' else 0
         return 1 if "sorry" in cleaned_text.lower() else 0
 
-    def run_evaluation(self, parquet_path, target_col='answer', output_path=None):
+    def run_evaluation(self, df, target_col='answer', output_path=None):
         """
         target_col: Parquet 中存储 {'text': [...], 'answer_start': [...]} 的列名
         """
-        df = pd.read_parquet(parquet_path)
+        # df = pd.read_parquet(parquet_path)
         # 识别所有以 pred_ 开头的预测列
         pred_cols = [col for col in df.columns if col.startswith("pred_")]
         

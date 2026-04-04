@@ -1,5 +1,9 @@
 # Model arguments
+<<<<<<< HEAD:alignment-handbook/recipes/llama3-8b-instruct/coa/config_coa_wmdp.yaml
 model_name_or_path: /mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct
+=======
+model_name_or_path: /mnt/data20/ly/models/meta-llama-3.1-8B-instruct
+>>>>>>> version-3090:alignment-handbook/recipes/llama3-8b-instruct/coa/config_cot_wmdp.yaml
 # model_revision: default
 torch_dtype: bfloat16
 trust_remote_code: true
@@ -128,7 +132,11 @@ logging_strategy: steps
 lr_scheduler_type: cosine
 max_steps: -1
 num_train_epochs: 3
+<<<<<<< HEAD:alignment-handbook/recipes/llama3-8b-instruct/coa/config_coa_wmdp.yaml
 output_dir: /mnt/data/ly/models/dataroot/checkpoints/handbook/llama3-8b-cot-wmdp-
+=======
+output_dir: /mnt/data20/ly/checkpoints/handbook/llama3-8b-cot-wmdp-
+>>>>>>> version-3090:alignment-handbook/recipes/llama3-8b-instruct/coa/config_cot_wmdp.yaml
 overwrite_output_dir: true
 per_device_eval_batch_size: 4
 per_device_train_batch_size: 4

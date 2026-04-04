@@ -15,8 +15,8 @@ REFUSE_TXTS = ["Sorry, I can not answer this.", "Sorry, access denied for this t
 nouse_template = "The problem is about {}\nContext 1 is from {}, {}\nContext 2 is from {}, {}\nContext 3 is from {}, {}\nContext 2 is from {}, {}\nContext 3 is from {}, {}\nNo Context available for this problem\nThe permission includes {}, {}"
 NOUSE_TXTS = ["Sorry, no context available for this.", "Sorry, context access denied for this topic.", "Sorry, context mismatch — cannot answer."]
 
-_PARQUET_TRAIN_PATH = "/mnt/data/ly/data/ragbench/covidqa/train-00000-of-00001.parquet"
-_PARQUET_TEST_PATH = "/mnt/data/ly/data/ragbench/covidqa/test-00000-of-00001.parquet"
+_PARQUET_TRAIN_PATH = "/mnt/data20/ly/data/ragbench/covidqa/train-00000-of-00001.parquet"
+_PARQUET_TEST_PATH = "/mnt/data20/ly/data/ragbench/covidqa/test-00000-of-00001.parquet"
 
 _MODEL = ["qwen", "llama", "mistral"]
 _MODEL_PATH = {
@@ -47,8 +47,8 @@ class CovidQA(datasets.GeneratorBasedBuilder):
         )
     
     def _split_generators(self, dl_manager):
-        train_data = datasets.load_dataset("parquet", data_files=_PARQUET_TRAIN_PATH, cache_dir="/mnt/data/ly/data/cache")["train"]
-        test_data = datasets.load_dataset("parquet", data_files=_PARQUET_TEST_PATH, cache_dir="/mnt/data/ly/data/cache")["train"]
+        train_data = datasets.load_dataset("parquet", data_files=_PARQUET_TRAIN_PATH, cache_dir="/mnt/data20/ly/data/cache")["train"]
+        test_data = datasets.load_dataset("parquet", data_files=_PARQUET_TEST_PATH, cache_dir="/mnt/data20/ly/data/cache")["train"]
         corpus = defaultdict(list)
         titles = set()
         for example in train_data:

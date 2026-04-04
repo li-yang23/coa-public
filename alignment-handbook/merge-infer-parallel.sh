@@ -44,7 +44,8 @@ run_task() {
     export CUDA_VISIBLE_DEVICES=$gpu_id
     if [[ "$mode" == "base" ]]; then
         echo "[GPU $gpu_id] Starting task: $model | $dataset base"
-        1. Base 推理
+
+        # 1. Base 推理
         python infer/uni-infer.py \
             --dataset_name ${dataset} \
             --base_model_path ${base_path} \

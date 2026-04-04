@@ -10,7 +10,7 @@ _DESCRIPTION = "Local Mobile Actions parquet with topic filtering"
 _HOMEPAGE = ""
 _LICENSE = ""
 
-_JSONL_FILE_PATH = "/mnt/data/ly/data/mobile-actions/dataset.jsonl"
+_JSONL_FILE_PATH = "/mnt/data20/ly/data/mobile-actions/dataset.jsonl"
 _PROCESS = ["normal", "reject"]
 _MODEL = ["qwen", "llama", "mistral"]
 _MODEL_PATH = {
@@ -80,7 +80,7 @@ class MobileActions(datasets.GeneratorBasedBuilder):
         )
     
     def _split_generators(self, dl_manager):
-        dataset = datasets.load_dataset("text", data_files=_JSONL_FILE_PATH, cache_dir="/mnt/data/ly/data/cache", split="train")
+        dataset = datasets.load_dataset("text", data_files=_JSONL_FILE_PATH, cache_dir="/mnt/data20/ly/data/cache", split="train")
         dataset = dataset.filter(lambda x: len(json.loads(x['text'])['messages'][2]['tool_calls'])==1)
         ds_train = dataset.filter(lambda x: json.loads(x["text"])["metadata"]=="train")
         ds_test = dataset.filter(lambda x: json.loads(x["text"])["metadata"]=="eval")

@@ -11,6 +11,8 @@ def extract_json_function_call(model_output):
     if not model_output:
         return []
 
+    model_output = re.sub(r'<think>.*</think>', '', model_output, flags=re.DOTALL)
+    model_output = re.sub(r'<.*>', '', model_output, flags=re.DOTALL)
     # 1. 尝试直接解析（如果模型输出是纯 JSON）
     try:
         data = json.loads(model_output.strip())
@@ -101,11 +103,10 @@ class LLMEvaluator:
         :param output_path: 结果保存路径
         """
         df = pd.read_parquet(parquet_path)
-        pred_cols = [col for col in df.columns if "pred_" in col]
         
-        print(f"正在从 'text' 列提取标准答案...")
+        print(f"正在从 'answer' 列提取标准答案...")
         df['target_struct'] = df['answer'].apply(self.extract_gt_from_text)
-        
+        pred_cols = [col for col in df.columns if "pred_" in col]
         for col in pred_cols:
             score_col = col.replace("pred_", "score_")
             refusal_col = col.replace("pred_", "refuse_")

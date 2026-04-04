@@ -21,6 +21,7 @@ def parameter_parser():
     parser.add_argument("--model_name_or_path", type=str)
     parser.add_argument("--train_batch_size", type=int, default=8)
     parser.add_argument("--eval_batch_size", type=int, default=8)
+    parser.add_argument("--lr", type=float, default=2e-5)
     parser.add_argument("--output_dir", type=str, default=None)
     args = vars(parser.parse_args())
     return args
@@ -69,7 +70,7 @@ def main(args):
         
         return result
 
-    tokenized_datasets = raw_datasets.map(preprocess_function, batched=True)
+    tokenized_datasets = raw_datasets.map(preprocess_function, batched=True, remove_columns=raw_datasets["train"].column_names)
 
     # 4. 加载模型
     model = AutoModelForSequenceClassification.from_pretrained(
@@ -101,14 +102,15 @@ def main(args):
     # 6. 训练参数设置
     training_args = TrainingArguments(
         output_dir=args["output_dir"],
-        learning_rate=2e-5,
+        learning_rate=args["lr"],
         per_device_train_batch_size=args["train_batch_size"],
         per_device_eval_batch_size=args["eval_batch_size"],
-        num_train_epochs=5,
+        num_train_epochs=2,
         weight_decay=0.01,
-        evaluation_strategy="no",
-        save_strategy="epoch",
-        load_best_model_at_end=True,
+        eval_strategy="no",
+        save_strategy="no",
+        load_best_model_at_end=False,
+        logging_steps=100,
     )
 
     trainer = Trainer(
@@ -128,3 +130,7 @@ def main(args):
     tokenizer.save_pretrained(args['output_dir'])
 
     print(f"模型已成功保存至: {args['output_dir']}")
+
+if __name__ == "__main__":
+    args = parameter_parser()
+    main(args)

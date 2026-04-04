@@ -1,5 +1,9 @@
 # Model arguments
+<<<<<<< HEAD
 model_name_or_path: /mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct
+=======
+model_name_or_path: /mnt/data20/ly/models/meta-llama-3.1-8B-instruct
+>>>>>>> version-3090
 torch_dtype: bfloat16
 attn_implementation: flash_attention_2
 
@@ -40,6 +44,11 @@ special_tokens:
   - <|communication|>
   - <|write|>
   - <|read|>
+<<<<<<< HEAD
+=======
+  - <|public|>
+  - <|noaction|>
+>>>>>>> version-3090
 
 # LoRA arguments
 use_peft: true
@@ -57,14 +66,23 @@ lora_target_modules:
   - o_proj
 
 # DPOTrainer arguments
+<<<<<<< HEAD
 task: mobile-actions
+=======
+>>>>>>> version-3090
 bf16: true
 beta: 0.01
 # do_eval: False
 eval_strategy: "no"
 # eval_steps: 200
+<<<<<<< HEAD
 padding_free: true
 gradient_accumulation_steps: 4
+=======
+task: "mobile-actions"
+# padding_free: true
+gradient_accumulation_steps: 16
+>>>>>>> version-3090
 gradient_checkpointing: true
 gradient_checkpointing_kwargs:
   use_reentrant: False
@@ -73,12 +91,21 @@ learning_rate: 5.0e-7
 log_level: info
 logging_steps: 10
 lr_scheduler_type: cosine
+<<<<<<< HEAD
 max_length: 1408
 max_prompt_length: 1024
 num_train_epochs: 1
 optim: paged_adamw_32bit
 output_dir: /mnt/data/ly/models/dataroot/checkpoints/handbook/llama3-8b-sudo-mobileactions-
 per_device_train_batch_size: 4
+=======
+max_length: 1024
+max_prompt_length: 1000
+num_train_epochs: 1
+optim: paged_adamw_32bit
+output_dir: /mnt/data20/ly/checkpoints/handbook/llama3-8b-sudo-mobileactions-
+per_device_train_batch_size: 1
+>>>>>>> version-3090
 per_device_eval_batch_size: 4
 push_to_hub: False
 report_to:

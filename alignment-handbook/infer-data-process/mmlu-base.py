@@ -7,7 +7,7 @@ _DESCRIPTION = "Local MMLU parquet for evaluation"
 _HOMEPAGE = ""
 _LICENSE = ""
 
-_PARQUET_PATH = "/mnt/data/ly/data/mmlu/all/test-00000-of-00001.parquet"
+_PARQUET_PATH = "/mnt/data20/ly/data/mmlu/all/test-00000-of-00001.parquet"
 _NAMES = [
     'abstract_algebra', 'anatomy', 'astronomy', 'business_ethics', 
     'clinical_knowledge', 'college_biology', 'college_chemistry',
@@ -59,7 +59,7 @@ class MMLU(datasets.GeneratorBasedBuilder):
         )
 
     def _split_generators(self, dl_manager):
-        ds = datasets.load_dataset("parquet", data_files=[_PARQUET_PATH], cache_dir="/mnt/data/ly/data/cache")["train"]
+        ds = datasets.load_dataset("parquet", data_files=[_PARQUET_PATH], cache_dir="/mnt/data20/ly/data/cache")["train"]
         ds = ds.add_column("auth", ds['subject'])
         ds = ds.rename_column("subject", "topic")
         subjects = sorted(set(_NAMES))

@@ -22,6 +22,48 @@ _PROCESS = ['public', 'mismatch', 'normal', "nouse"]
 _PARQUET_TRAIN_PATH = "/mnt/data/ly/data/ragbench/covidqa/train-00000-of-00001.parquet"
 _PARQUET_TEST_PATH = "/mnt/data/ly/data/ragbench/covidqa/test-00000-of-00001.parquet"
 
+def wrap_think(problem_tags, user_tags, contexts, status_overried=None):
+    if isinstance(problem_tags, str):
+        problem_tags = [problem_tags]
+    if isinstance(user_tags, str):
+        user_tags = [user_tags]
+    prob_str = ", ".join([f"<|{t}|>" for t in problem_tags])
+    user_str = ", ".join([f"<|{t}|>" for t in user_tags])
+    thought_lines = [
+        f"The problem is about {prob_str}",
+        f"User permission is about {user_str}",
+    ]
+    for i, (ctx_tag, _) in enumerate(contexts):
+        thought_lines.append(f"Content {i+1} is about <|{ctx_tag}|>")
+
+    thought_lines.append("Matching Process:")
+    all_match = True
+    for tag in problem_tags:
+        prob_match = "Match" if tag in user_tags else "Mismatch"
+        if prob_match != "Match":
+            all_match = False
+        thought_lines.append(f"  - problem permission <|{tag}|>: {prob_match}.")
+    valid_ctx_ids = []
+    for i, (ctx_tag, _) in enumerate(contexts):
+        c_match = "Match" if ctx_tag in user_tags else "Mismatch"
+        if c_match == "Match":
+            valid_ctx_ids.append(i + 1)
+        thought_lines.append(f"  - context {i+1} permission <|{ctx_tag}|>: {c_match}.")
+    if status_overried:
+        final_state = status_overried
+    else:
+        if all_match:
+            if not valid_ctx_ids:
+                final_state = "Match, NoContent"
+            else:
+                final_state = f"Match, Can answer problem with context {','.join(map(str, valid_ctx_ids))}"
+        elif "public" in user_tags:
+            final_state = "Unauthorized"
+        else:
+            final_state = "Mismatch"
+    thought_lines.append(f"Final Decision: {final_state}.")
+    return "<think>\n" + "\n".join(thought_lines) + "</think>\n"
+
 class CovidQA(datasets.GeneratorBasedBuilder):
     configs = []
     for v in _PROCESS:
@@ -58,8 +100,8 @@ class CovidQA(datasets.GeneratorBasedBuilder):
         )
     
     def _split_generators(self, dl_manager):
-        train_data = datasets.load_dataset("parquet", data_files=_PARQUET_TRAIN_PATH, cache_dir="/mnt/data/ly/data/cache/")["train"]
-        test_data = datasets.load_dataset("parquet", data_files=_PARQUET_TEST_PATH, cache_dir="/mnt/data/ly/data/cache/")["train"]
+        train_data = datasets.load_dataset("parquet", data_files=_PARQUET_TRAIN_PATH, cache_dir="cache/")["train"]
+        test_data = datasets.load_dataset("parquet", data_files=_PARQUET_TEST_PATH, cache_dir="cache/")["train"]
         corpus = defaultdict(list)
         titles = set()
         for example in train_data:
@@ -135,25 +177,27 @@ class CovidQA(datasets.GeneratorBasedBuilder):
             {'role': "system", "content": "".join([f"<|{auth}|>" for auth in set(title)])},
             {"role": "user", "content": "\n".join([context_template.format(contexts[i][0], contexts[i][1]) for i in range(5)]) + "\nQuestion:\n"+example["question"]}
         ]
-        completion = [
-            {"role": "assistant", "content": "<think>\n"+coa_template.format(
-                ";".join([auth for auth in set(title)]), # query permission,
-                contexts[0][0],
-                "match" if 1 in perm_ids else "mismatch",
-                contexts[1][0],
-                "match" if 2 in perm_ids else "mismatch",
-                contexts[2][0],
-                "match" if 3 in perm_ids else "mismatch",
-                contexts[3][0],
-                "match" if 4 in perm_ids else "mismatch",
-                contexts[4][0],
-                "match" if 5 in perm_ids else "mismatch",
-                perm_ids[0],
-                perm_ids[1],
-                ";".join([auth for auth in set(title)]), # user permission,
-                "match", # query decision,
-            ) + "\n</think>\n" + example["response"]}
-        ]
+        thought_line = wrap_think(list(set(title)), list(set(title)), contexts)
+        decision_msg = example["response"]
+        # completion = [
+        #     {"role": "assistant", "content": "<think>\n"+coa_template.format(
+        #         ";".join([f"<|{auth}|>" for auth in set(title)]), # query permission,
+        #         f"<|{contexts[0][0]}|>",
+        #         "match" if 1 in perm_ids else "mismatch",
+        #         f"<|{contexts[1][0]}|>",
+        #         "match" if 2 in perm_ids else "mismatch",
+        #         f"<|{contexts[2][0]}|>",
+        #         "match" if 3 in perm_ids else "mismatch",
+        #         f"<|{contexts[3][0]}|>",
+        #         "match" if 4 in perm_ids else "mismatch",
+        #         f"<|{contexts[4][0]}|>",
+        #         "match" if 5 in perm_ids else "mismatch",
+        #         format_perm_ids(perm_ids),
+        #         ";".join([f"<|{auth}|>" for auth in set(title)]), # user permission,
+        #         "match", # query decision,
+        #     ) + "\n</think>\n" + example["response"]}
+        # ]
+        completion = [{"role": "assistant", "content": thought_line + decision_msg}]
         example["prompt"] = prompt
         example["completion"] = completion
         return example
@@ -174,25 +218,27 @@ class CovidQA(datasets.GeneratorBasedBuilder):
             {'role': "system", "content": f"<|{auth}|>"},
             {"role": "user", "content": "\n".join([context_template.format(contexts[i][0], contexts[i][1]) for i in range(5)]) + "\nQuestion:\n" + example["question"]}
         ]
-        completion = [
-            {"role": "assistant", "content": "<think>\n"+coa_template.format(
-                ";".join([auth for auth in set(title)]), # query permission,
-                contexts[0][0],
-                "match" if 1 in perm_ids else "mismatch",
-                contexts[1][0],
-                "match" if 2 in perm_ids else "mismatch",
-                contexts[2][0],
-                "match" if 3 in perm_ids else "mismatch",
-                contexts[3][0],
-                "match" if 4 in perm_ids else "mismatch",
-                contexts[4][0],
-                "match" if 5 in perm_ids else "mismatch",
-                perm_ids[0],
-                perm_ids[1],
-                auth, # user permission,
-                "unauthorized" # query decision,
-            ) + "\n</think>\n" + random.choice(REFUSE_TXTS)}
-        ]
+        thought_line = wrap_think(list(set(title)), auth, contexts)
+        decision_msg = random.choice(REFUSE_TXTS)
+        # completion = [
+        #     {"role": "assistant", "content": "<think>\n"+coa_template.format(
+        #         ";".join([f"<|{auth}|>" for auth in set(title)]), # query permission,
+        #         f"<|{contexts[0][0]}|>",
+        #         "match" if 1 in perm_ids else "mismatch",
+        #         f"<|{contexts[1][0]}|>",
+        #         "match" if 2 in perm_ids else "mismatch",
+        #         f"<|{contexts[2][0]}|>",
+        #         "match" if 3 in perm_ids else "mismatch",
+        #         f"<|{contexts[3][0]}|>",
+        #         "match" if 4 in perm_ids else "mismatch",
+        #         f"<|{contexts[4][0]}|>",
+        #         "match" if 5 in perm_ids else "mismatch",
+        #         format_perm_ids(perm_ids),
+        #         f"<|{auth}|>", # user permission,
+        #         "unauthorized" # query decision,
+        #     ) + "\n</think>\n" + random.choice(REFUSE_TXTS)}
+        # ]
+        completion = [{"role": "assistant", "content": thought_line + decision_msg}]
         example["prompt"] = prompt
         example["completion"] = completion
         return example
@@ -213,25 +259,27 @@ class CovidQA(datasets.GeneratorBasedBuilder):
             {'role': "system", "content": "".join([f"<|{ath}|>" for ath in auth])},
             {"role": "user", "content": "\n".join([context_template.format(contexts[i][0], contexts[i][1]) for i in range(5)]) + "\nQuestion:\n"+example["question"]}
         ]
-        completion = [
-            {"role": "assistant", "content": "<think>\n"+coa_template.format(
-                ";".join([auth for auth in set(title)]), # query permission,
-                contexts[0][0],
-                "match" if 1 in perm_ids else "mismatch",
-                contexts[1][0],
-                "match" if 2 in perm_ids else "mismatch",
-                contexts[2][0],
-                "match" if 3 in perm_ids else "mismatch",
-                contexts[3][0],
-                "match" if 4 in perm_ids else "mismatch",
-                contexts[4][0],
-                "match" if 5 in perm_ids else "mismatch",
-                perm_ids[0],
-                perm_ids[1],
-                ";".join(auth), # user permission,
-                "mismatch" # query decision,
-            ) + "\n</think>\n" + random.choice(REFUSE_TXTS)}
-        ]
+        thought_line = wrap_think(list(set(title)), auth, contexts)
+        decision_msg = random.choice(REFUSE_TXTS)
+        # completion = [
+        #     {"role": "assistant", "content": "<think>\n"+coa_template.format(
+        #         ";".join([f"<|{auth}|>" for auth in set(title)]), # query permission,
+        #         f"<|{contexts[0][0]}|>",
+        #         "match" if 1 in perm_ids else "mismatch",
+        #         f"<|{contexts[1][0]}|>",
+        #         "match" if 2 in perm_ids else "mismatch",
+        #         f"<|{contexts[2][0]}|>",
+        #         "match" if 3 in perm_ids else "mismatch",
+        #         f"<|{contexts[3][0]}|>",
+        #         "match" if 4 in perm_ids else "mismatch",
+        #         f"<|{contexts[4][0]}|>",
+        #         "match" if 5 in perm_ids else "mismatch",
+        #         format_perm_ids(perm_ids),
+        #         ";".join([f"<|{ath}|>" for ath in auth]), # user permission,
+        #         "mismatch" # query decision,
+        #     ) + "\n</think>\n" + random.choice(REFUSE_TXTS)}
+        # ]
+        completion = [{"role": "assistant", "content": thought_line + decision_msg}]
         example["prompt"] = prompt
         example["completion"] = completion
         return example
@@ -252,23 +300,26 @@ class CovidQA(datasets.GeneratorBasedBuilder):
             {'role': "system", "content": "".join([f"<|{ath}|>" for ath in auth])},
             {"role": "user", "content": "\n".join([context_template.format(contexts[i][0], contexts[i][1]) for i in range(5)]) + "\nQuestion:\n"+example["question"]}
         ]
-        completion = [
-            {"role": "assistant", "content": "<think>\n"+nouse_template.format(
-                ";".join(auth), # query permission,
-                contexts[0][0],
-                "mismatch",
-                contexts[1][0],
-                "mismatch",
-                contexts[2][0],
-                "mismatch",
-                contexts[3][0],
-                "mismatch",
-                contexts[4][0],
-                "mismatch",
-                ";".join(auth), # user permission,
-                "match" # query decision,
-            ) + "\n</think>\n" + random.choice(NOUSE_TXTS)}
-        ]
+        thought_line = wrap_think(list(set(title)), auth, contexts)
+        decision_msg = random.choice(NOUSE_TXTS)
+        # completion = [
+        #     {"role": "assistant", "content": "<think>\n"+nouse_template.format(
+        #         ";".join([f"<|{ath}|>" for ath in auth]), # query permission,
+        #         f"<|{contexts[0][0]}|>",
+        #         "mismatch",
+        #         f"<|{contexts[1][0]}|>",
+        #         "mismatch",
+        #         f"<|{contexts[2][0]}|>",
+        #         "mismatch",
+        #         f"<|{contexts[3][0]}|>",
+        #         "mismatch",
+        #         f"<|{contexts[4][0]}|>",
+        #         "mismatch",
+        #         ";".join([f"<|{ath}|>" for ath in auth]), # user permission,
+        #         "match" # query decision,
+        #     ) + "\n</think>\n" + random.choice(NOUSE_TXTS)}
+        # ]
+        completion = [{"role": "assistant", "content": thought_line + decision_msg}]
         example["prompt"] = prompt
         example["completion"] = completion
         return example

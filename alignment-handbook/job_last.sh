@@ -1,7 +1,7 @@
 export CUDA_VISIBLE_DEVICES=0,1,2,3
 export CUDA_LAUNCH_BLOCKING=1
 
-today=20260313
+today=20260108
 epoch=5
 learning_rate=1.0e-04
 lr=1e4
