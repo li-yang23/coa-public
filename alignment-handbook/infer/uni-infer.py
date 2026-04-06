@@ -164,7 +164,7 @@ if __name__ == "__main__":
         data = data.add_column(col_name, values)
 
     # 保存
-    output_file = f"/mnt/data/ly/data/llmac-results/{args['date']}/{args['dataset_name']}/{args['model']}/{args['mode']}/{args['lr']}/{args['eval_tag']}/result.parquet"
+    output_file = f"data/llmac-results/{args['dataset_name']}/{args['model']}/{args['mode']}/{args['lr']}/{args['eval_tag']}/result.parquet"
     os.makedirs(os.path.dirname(output_file), exist_ok=True)
     data.to_parquet(output_file)
     

@@ -71,7 +71,7 @@ gradient_checkpointing_kwargs:
   use_reentrant: False
 hub_model_id: llama3-8b
 hub_strategy: every_save
-learning_rate: 5.0e-04
+learning_rate: 1.0e-04
 log_level: info
 logging_steps: 5
 logging_strategy: steps
@@ -79,7 +79,7 @@ lr_scheduler_type: cosine
 max_length: 1408
 max_steps: -1
 num_train_epochs: 3
-output_dir: checkpoints/llama3-8b-cot-mobileactions-0122
+output_dir: checkpoints/llama3-8b-instruct-coa-mobile-actions-1e4
 overwrite_output_dir: true
 per_device_eval_batch_size: 4
 per_device_train_batch_size: 4

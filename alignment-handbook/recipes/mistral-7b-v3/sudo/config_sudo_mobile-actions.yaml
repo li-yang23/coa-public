@@ -1,11 +1,6 @@
 # Model arguments
-<<<<<<< HEAD
 model_name_or_path: mistralai/Mistral-7B-Instruct-v0.3
 torch_dtype: bfloat16
-=======
-model_name_or_path: models/mistral-7b-instruct-v0.3
-torch_dtype: auto
->>>>>>> version-3090
 trust_remote_code: true
 attn_implementation: flash_attention_2
 
@@ -46,11 +41,8 @@ special_tokens:
   - <|communication|>
   - <|write|>
   - <|read|>
-<<<<<<< HEAD
-=======
   - <|public|>
   - <|noaction|>
->>>>>>> version-3090
 
 # LoRA arguments
 use_peft: true
@@ -69,45 +61,28 @@ lora_target_modules:
   - o_proj
 
 # DPOTrainer arguments
-<<<<<<< HEAD
 task: mobile-actions
-=======
->>>>>>> version-3090
 bf16: true
 beta: 0.01
 # do_eval: true
 eval_strategy: "no"
 # eval_steps: 200
-<<<<<<< HEAD
 padding_free: true
 gradient_accumulation_steps: 4
-=======
-task: "mobile-actions"
-gradient_accumulation_steps: 16
->>>>>>> version-3090
 gradient_checkpointing: False
 gradient_checkpointing_kwargs:
   use_reentrant: False
 hub_model_id: mistral-7b
-learning_rate: 5.0e-7
+learning_rate: 1.0e-5
 log_level: info
 logging_steps: 10
 lr_scheduler_type: cosine
-<<<<<<< HEAD
 max_length: 1408
 max_prompt_length: 1024
 num_train_epochs: 1
 optim: paged_adamw_32bit
-output_dir: checkpoints/mistral-7b-sudo-mobileactions-
+output_dir: checkpoints/mistral-7b-v3-sudo-mobile-actions-1e5
 per_device_train_batch_size: 4
-=======
-max_length: 1024
-max_prompt_length: 1000
-num_train_epochs: 1
-optim: paged_adamw_32bit
-output_dir: /mnt/data/lycheckpoints/handbook/mistral-7b-sudo-mobileactions-
-per_device_train_batch_size: 1
->>>>>>> version-3090
 per_device_eval_batch_size: 4
 push_to_hub: False
 report_to:

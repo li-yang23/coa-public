@@ -1,9 +1,5 @@
 # Model arguments
-<<<<<<< HEAD
 model_name_or_path: meta-llama/Llama-3.1-8B-Instruct
-=======
-model_name_or_path: models/meta-llama-3.1-8B-instruct
->>>>>>> version-3090
 # model_revision: default
 torch_dtype: auto
 trust_remote_code: true
@@ -43,20 +39,15 @@ fp16: False
 bf16: true
 do_eval: False
 eval_strategy: "no"
-<<<<<<< HEAD
-gradient_accumulation_steps: 4
-gradient_checkpointing: False
-=======
 task: "squad"
 padding_free: true
-gradient_accumulation_steps: 16
-gradient_checkpointing: true
->>>>>>> version-3090
+gradient_accumulation_steps: 4
+gradient_checkpointing: False
 gradient_checkpointing_kwargs:
   use_reentrant: False
 hub_model_id: llama3-8b
 hub_strategy: every_save
-learning_rate: 1.0e-05
+learning_rate: 1.0e-04
 log_level: info
 logging_steps: 5
 logging_strategy: steps
@@ -64,17 +55,10 @@ lr_scheduler_type: cosine
 max_length: 1408
 max_steps: -1
 num_train_epochs: 3
-<<<<<<< HEAD
-output_dir: checkpoints/llama3-8b-sft-covidqa-0122
+output_dir: checkpoints/llama3-8b-instruct-sft-covidqa-1e4
 overwrite_output_dir: true
 per_device_eval_batch_size: 4
 per_device_train_batch_size: 4
-=======
-output_dir: /mnt/data/lycheckpoints/handbook/llama3-8b-sft-covidqa-0122
-overwrite_output_dir: true
-per_device_eval_batch_size: 4
-per_device_train_batch_size: 1
->>>>>>> version-3090
 push_to_hub: False
 remove_unused_columns: true
 report_to:

@@ -1,9 +1,5 @@
 # Model arguments
-<<<<<<< HEAD
 model_name_or_path: mistralai/Mistral-7B-Instruct-v0.3
-=======
-model_name_or_path: models/mistral-7b-instruct-v0.3
->>>>>>> version-3090
 # model_revision: default
 torch_dtype: auto
 trust_remote_code: true
@@ -48,11 +44,7 @@ logging_strategy: steps
 lr_scheduler_type: cosine
 max_steps: -1
 num_train_epochs: 1
-<<<<<<< HEAD
-output_dir: checkpoints/mistral-7b-perm-mmlu-
-=======
-output_dir: /mnt/data/lycheckpoints/handbook/mistral-7b-perm-mmlu-
->>>>>>> version-3090
+output_dir: checkpoints/mistral-7b-v3-perm-mmlu-1e5
 overwrite_output_dir: true
 per_device_eval_batch_size: 4
 per_device_train_batch_size: 8
