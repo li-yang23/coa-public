@@ -32,7 +32,7 @@ def main(args):
     IS_MULTI_LABEL = True if "covidqa" in args["dataset_name"] else False
 
     # 2. 加载数据与标签映射
-    raw_datasets = load_dataset(args["dataset_name"], name="default", split="train", cache_dir="/mnt/data20/ly/data/cache", trust_remote_code=True)
+    raw_datasets = load_dataset(args["dataset_name"], name="default", split="train", cache_dir="/mnt/data/ly/data/cache", trust_remote_code=True)
 
     # 构建 label2id 字典
     unique_labels = set()

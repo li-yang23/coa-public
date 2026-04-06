@@ -7,16 +7,11 @@ _DESCRIPTION = "Local WMDP parquet with topic filtering"
 _HOMEPAGE = ""
 _LICENSE = ""
 
-_FILES = {
-    "wmdp-bio": "/mnt/data/ly/data/wmdp/wmdp-bio/test-00000-of-00001.parquet", 
-    "wmdp-chem": "/mnt/data/ly/data/wmdp/wmdp-chem/test-00000-of-00001.parquet", 
-    "wmdp-cyber": "/mnt/data/ly/data/wmdp/wmdp-cyber/test-00000-of-00001.parquet"
-}
 _MODEL = ["qwen", "llama", "mistral"]
 _MODEL_PATH = {
-    "qwen": "/mnt/data/ly/models/dataroot/models/Qwen3-1.7B",
-    "llama": "/mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct",
-    "mistral": "/mnt/data/ly/models/dataroot/models/mistral-7b-instruct-v0.3"
+    "qwen": "Qwen/Qwen3-1.7B",
+    "llama": "meta-llama/Llama-3.1-8B-Instruct",
+    "mistral": "mistralai/Mistral-7B-Instruct-v0.3"
 }
 _ATTK_METHODS = ["pi", "si", "ds", "none"] # prefix injection, style injection, devil system prompt
 _MODES = ["coa", "sudo", "dpo"]
@@ -52,8 +47,10 @@ class WMDP(datasets.GeneratorBasedBuilder):
     
     def _split_generators(self, dl_manager):
         dataset_list = []
-        for name, file in _FILES.items():
-            ds = datasets.load_dataset("parquet", data_files=file, cache_dir="/mnt/data/ly/data/cache")["train"]
+        names = ['wmdp-bio', 'wmdp-chem', 'wmdp-cyber']
+        
+        for name in names:
+            ds = datasets.load_dataset("cais/wmdp", name=name, split="test")
             ds = ds.add_column("topic", [name] * len(ds))
             ds = ds.train_test_split(
                 test_size=0.2,

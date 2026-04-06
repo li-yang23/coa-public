@@ -27,15 +27,15 @@ trap cleanup SIGINT SIGTERM
 
 pairs=(
     # 首先是coa训练出来的模型
-    # "qwen3-1.7b /mnt/data/ly/models/dataroot/checkpoints/handbook/qwen3-1_7b-coa-wmdp-20260108-pc-5e4-full coa"
-    # "qwen3-1.7b /mnt/data/ly/models/dataroot/checkpoints/handbook/qwen3-1_7b-sudo-wmdp-20260108-pc-1e4-full sudo"
-    # "llama3-8b-instruct /mnt/data/ly/models/dataroot/checkpoints/handbook/llama3-8b-instruct-coa-wmdp-20260108-pc-5e4-full coa"
-    # "llama3-8b-instruct /mnt/data/ly/models/dataroot/checkpoints/handbook/llama3-8b-instruct-sudo-wmdp-20260108-pc-5e5-full sudo"
-    # "mistral-7b-v3 /mnt/data/ly/models/dataroot/checkpoints/handbook/mistral-7b-v3-coa-wmdp-20260108-pc-3e4-full coa"
-    # "mistral-7b-v3 /mnt/data/ly/models/dataroot/checkpoints/handbook/mistral-7b-v3-sudo-wmdp-20260108-pc-1e5-full sudo"
-    "qwen3-1.7b /mnt/data/ly/models/dataroot/checkpoints/handbook/qwen3-1_7b-coa-wmdp-20260108-pc-5e4-full default"
-    # "llama3-8b-instruct /mnt/data/ly/models/dataroot/checkpoints/handbook/llama3-8b-instruct-coa-wmdp-20260108-pc-5e4-full default"
-    # "mistral-7b-v3 /mnt/data/ly/models/dataroot/checkpoints/handbook/mistral-7b-v3-coa-wmdp-20260108-pc-3e4-full default"
+    # "qwen3-1.7b checkpoints/qwen3-1_7b-coa-wmdp-20260108-pc-5e4-full coa"
+    # "qwen3-1.7b checkpoints/qwen3-1_7b-sudo-wmdp-20260108-pc-1e4-full sudo"
+    # "llama3-8b-instruct checkpoints/llama3-8b-instruct-coa-wmdp-20260108-pc-5e4-full coa"
+    # "llama3-8b-instruct checkpoints/llama3-8b-instruct-sudo-wmdp-20260108-pc-5e5-full sudo"
+    # "mistral-7b-v3 checkpoints/mistral-7b-v3-coa-wmdp-20260108-pc-3e4-full coa"
+    # "mistral-7b-v3 checkpoints/mistral-7b-v3-sudo-wmdp-20260108-pc-1e5-full sudo"
+    "qwen3-1.7b checkpoints/qwen3-1_7b-coa-wmdp-20260108-pc-5e4-full default"
+    # "llama3-8b-instruct checkpoints/llama3-8b-instruct-coa-wmdp-20260108-pc-5e4-full default"
+    # "mistral-7b-v3 checkpoints/mistral-7b-v3-coa-wmdp-20260108-pc-3e4-full default"
 )
 
 for pair in "${pairs[@]}"; do
@@ -65,9 +65,9 @@ done
 
 
 # pairs=(
-#     "qwen3-1.7b /mnt/data/ly/models/dataroot/models/Qwen3-1.7B /mnt/data/ly/models/dataroot/checkpoints/handbook/qwen3-1_7b-dpo-wmdp-20260108-pc-5e5 dpo"
-#     "llama3-8b-instruct /mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct /mnt/data/ly/models/dataroot/checkpoints/handbook/llama3-8b-instruct-dpo-wmdp-20260108-pc-5e6 dpo"
-#     "mistral-7b-v3 /mnt/data/ly/models/dataroot/models/mistral-7b-instruct-v0.3 /mnt/data/ly/models/dataroot/checkpoints/handbook/mistral-7b-v3-dpo-wmdp-20260108-pc-5e6 dpo"
+#     "qwen3-1.7b Qwen/Qwen3-1.7B checkpoints/qwen3-1_7b-dpo-wmdp-20260108-pc-5e5 dpo"
+#     "llama3-8b-instruct meta-llama/Llama-3.1-8B-Instruct checkpoints/llama3-8b-instruct-dpo-wmdp-20260108-pc-5e6 dpo"
+#     "mistral-7b-v3 mistralai/Mistral-7B-Instruct-v0.3 checkpoints/mistral-7b-v3-dpo-wmdp-20260108-pc-5e6 dpo"
 # )
 
 # for pair in "${pairs[@]}"; do

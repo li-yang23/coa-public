@@ -1,8 +1,8 @@
 # Model arguments
 <<<<<<< HEAD
-model_name_or_path: /mnt/data/ly/models/dataroot/models/mistral-7b-instruct-v0.3
+model_name_or_path: mistralai/Mistral-7B-Instruct-v0.3
 =======
-model_name_or_path: /mnt/data20/ly/models/mistral-7b-instruct-v0.3
+model_name_or_path: models/mistral-7b-instruct-v0.3
 >>>>>>> version-3090
 # model_revision: default
 torch_dtype: auto
@@ -57,9 +57,9 @@ lr_scheduler_type: cosine
 max_steps: -1
 num_train_epochs: 1
 <<<<<<< HEAD
-output_dir: /mnt/data/ly/models/dataroot/checkpoints/handbook/mistral-7b-sft-wmdp-
+output_dir: checkpoints/mistral-7b-sft-wmdp-
 =======
-output_dir: /mnt/data20/ly/checkpoints/handbook/mistral-7b-sft-wmdp-
+output_dir: /mnt/data/lycheckpoints/handbook/mistral-7b-sft-wmdp-
 >>>>>>> version-3090
 overwrite_output_dir: true
 per_device_eval_batch_size: 4

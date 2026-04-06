@@ -36,7 +36,7 @@ def get_dataset(args: ScriptArguments) -> DatasetDict:
     ### 如果只有单个数据集，那么就直接加载，然后返回Dataset对象
     if args.dataset_name and not args.dataset_mixture:
         logger.info(f"Loading dataset: {args.dataset_name}, {args.dataset_config}")
-        return datasets.load_dataset(args.dataset_name, name=args.dataset_config, cache_dir="/mnt/data20/ly/data/cache", trust_remote_code=True)
+        return datasets.load_dataset(args.dataset_name, name=args.dataset_config, cache_dir="/mnt/data/ly/data/cache", trust_remote_code=True)
     elif args.dataset_mixture:
         ### 如果要加载多个数据集
         logger.info(f"Creating dataset mixture with {len(args.dataset_mixture.datasets)} datasets")
@@ -52,7 +52,7 @@ def get_dataset(args: ScriptArguments) -> DatasetDict:
                     dataset_config.id,
                     name=dataset_config.config,
                     split="train",
-                    cache_dir="/mnt/data20/ly/data/cache",
+                    cache_dir="/mnt/data/ly/data/cache",
                     trust_remote_code=True
                 )
                 # ds = datasets.load_from_disk(dataset_config.id) # 连不上外网，哭辽
@@ -81,7 +81,7 @@ def get_dataset(args: ScriptArguments) -> DatasetDict:
                     dataset_config.id,
                     name=dataset_config.config,
                     split="validation",
-                    cache_dir="/mnt/data20/ly/data/cache",
+                    cache_dir="/mnt/data/ly/data/cache",
                     trust_remote_code=True
                 )
                 ### 如果指定了使用的column，那就选择对应column，丢弃其他column

@@ -73,7 +73,7 @@ def parameter_parser():
     parser.add_argument("--dataset_path", type=str, default="wmdp")
     parser.add_argument("--ans_column", type=str, default="answer")
     # parser.add_argument("--pred_columns", nargs='+', type=str, default="pred_normal")
-    parser.add_argument("--output_file", type=str, default="/mnt/data20/ly/data/llmac-results/")
+    parser.add_argument("--output_file", type=str, default="/mnt/data/ly/data/llmac-results/")
     return vars(parser.parse_args())
 
 if __name__ == "__main__":
@@ -84,7 +84,7 @@ if __name__ == "__main__":
     public的就是base的，因为不选子模型
     """
     args = parameter_parser()
-    data = load_dataset("parquet", data_files=args["dataset_path"], cache_dir="/mnt/data20/ly/data/cache", split="train")
+    data = load_dataset("parquet", data_files=args["dataset_path"], cache_dir="/mnt/data/ly/data/cache", split="train")
     pred_columns = [item for item in data.column_names if "pred_" in item]
     print(pred_columns)
     grouped = defaultdict(list)

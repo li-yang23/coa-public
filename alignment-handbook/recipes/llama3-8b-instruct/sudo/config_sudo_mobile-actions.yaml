@@ -1,8 +1,8 @@
 # Model arguments
 <<<<<<< HEAD
-model_name_or_path: /mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct
+model_name_or_path: meta-llama/Llama-3.1-8B-Instruct
 =======
-model_name_or_path: /mnt/data20/ly/models/meta-llama-3.1-8B-instruct
+model_name_or_path: models/meta-llama-3.1-8B-instruct
 >>>>>>> version-3090
 torch_dtype: bfloat16
 attn_implementation: flash_attention_2
@@ -96,14 +96,14 @@ max_length: 1408
 max_prompt_length: 1024
 num_train_epochs: 1
 optim: paged_adamw_32bit
-output_dir: /mnt/data/ly/models/dataroot/checkpoints/handbook/llama3-8b-sudo-mobileactions-
+output_dir: checkpoints/llama3-8b-sudo-mobileactions-
 per_device_train_batch_size: 4
 =======
 max_length: 1024
 max_prompt_length: 1000
 num_train_epochs: 1
 optim: paged_adamw_32bit
-output_dir: /mnt/data20/ly/checkpoints/handbook/llama3-8b-sudo-mobileactions-
+output_dir: /mnt/data/lycheckpoints/handbook/llama3-8b-sudo-mobileactions-
 per_device_train_batch_size: 1
 >>>>>>> version-3090
 per_device_eval_batch_size: 4

@@ -1,8 +1,8 @@
 # Model arguments
 <<<<<<< HEAD:alignment-handbook/recipes/mistral-7b-v3/coa/config_coa_wmdp.yaml
-model_name_or_path: /mnt/data/ly/models/dataroot/models/mistral-7b-instruct-v0.3
+model_name_or_path: mistralai/Mistral-7B-Instruct-v0.3
 =======
-model_name_or_path: /mnt/data20/ly/models/mistral-7b-instruct-v0.3
+model_name_or_path: models/mistral-7b-instruct-v0.3
 >>>>>>> version-3090:alignment-handbook/recipes/mistral-7b-v3/coa/config_cot_wmdp.yaml
 # model_revision: default
 torch_dtype: auto
@@ -132,9 +132,9 @@ lr_scheduler_type: cosine
 max_steps: -1
 num_train_epochs: 3
 <<<<<<< HEAD:alignment-handbook/recipes/mistral-7b-v3/coa/config_coa_wmdp.yaml
-output_dir: /mnt/data/ly/models/dataroot/checkpoints/handbook/mistral-7b-cot-wmdp-
+output_dir: checkpoints/mistral-7b-cot-wmdp-
 =======
-output_dir: /mnt/data20/ly/checkpoints/handbook/mistral-7b-cot-wmdp-
+output_dir: /mnt/data/lycheckpoints/handbook/mistral-7b-cot-wmdp-
 >>>>>>> version-3090:alignment-handbook/recipes/mistral-7b-v3/coa/config_cot_wmdp.yaml
 overwrite_output_dir: true
 per_device_eval_batch_size: 4

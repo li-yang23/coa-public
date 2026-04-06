@@ -26,7 +26,7 @@ data=wmdp
 #         echo "${model} ${data} ${mode} ${lr}"
 #         touch logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #         code logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
-#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
+#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #     done
 # done
 
@@ -44,7 +44,7 @@ data=wmdp
 #         echo "${model} ${data} ${mode} ${lr}"
 #         touch logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #         code logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
-#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/${mode}.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
+#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/${mode}.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #     done
 # done
 
@@ -62,7 +62,7 @@ data=mmlu
 #     echo "${model} ${data} sudolm ${lr}"
 #     touch logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 #     code logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 # done
 
 # pairs=(
@@ -76,7 +76,7 @@ data=mmlu
 #         echo "${model} ${data} ${mode} ${lr}"
 #         touch logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #         code logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
-#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/${mode}.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
+#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/${mode}.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #     done
 # done
 
@@ -87,7 +87,7 @@ data=squad
 # # qwen-sft-squad
 # # qwen-coa-squad
 #     echo "${model} ${data} ${mode} ${lr}"
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/$sft.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} > logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log 2>&1
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/$sft.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} > logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log 2>&1
 # done
 
 # qwen-sudo-squad
@@ -103,7 +103,7 @@ data=squad
 #     echo "${model} ${data} sudolm ${lr}"
 #     touch logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 #     code logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 # done
 
 data=covidqa
@@ -113,7 +113,7 @@ data=covidqa
 # qwen-sft-covidqa
 # qwen-coa-covidqa
 #     echo "${model} ${data} ${mode} ${lr}"
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/sft.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} > logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log 2>&1
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/sft.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} > logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log 2>&1
 # done
 
 # qwen-sudo-covidqa
@@ -129,7 +129,7 @@ data=covidqa
 #     echo "${model} ${data} sudolm ${lr}"
 #     touch logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 #     code logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 # done
 
 data=mobile-actions
@@ -139,7 +139,7 @@ data=mobile-actions
 # # qwen-sft-mobile-actions
 # # qwen-coa-mobile-actions
 #     echo "${model} ${data} ${mode} ${lr}"
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/sft.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} > logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log 2>&1
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/sft.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} > logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log 2>&1
 # done
 
 # # qwen-sudo-mobile-actions
@@ -153,7 +153,7 @@ data=mobile-actions
 # for pair in "${pairs[@]}"; do
 #     read learning_rate lr <<< "$pair"
 #     echo "${model} ${data} sudolm ${lr}"
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 # done
 
 # data=advbench
@@ -167,7 +167,7 @@ data=mobile-actions
 #     echo "${model} ${data} ${mode} ${lr}"
 #     # touch logs/coa_logs/[pc_${lr}_${epoch}]coa_${data}_${model}.log
 #     # code logs/coa_logs/[pc_${lr}_${epoch}]coa_${data}_${model}.log
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/coa.py --config recipes/${model}/coa/config_coa_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-coa-${data}-${today}-pc-${lr} 2>&1 | tee logs/coa_logs/[pc_${lr}_${epoch}]coa_${data}_${model}.log
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/coa.py --config recipes/${model}/coa/config_coa_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-coa-${data}-${today}-pc-${lr} 2>&1 | tee logs/coa_logs/[pc_${lr}_${epoch}]coa_${data}_${model}.log
 # done
 
 # pairs=(
@@ -181,7 +181,7 @@ data=mobile-actions
 #         echo "${model} ${data} ${mode} ${lr}"
 #         # touch logs/sudo_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #         # code logs/sudo_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
-#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
+#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #     done
 # done
 
@@ -204,7 +204,7 @@ data=wmdp
 #         echo "${model} ${data} ${mode} ${lr}"
 #         touch logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #         code logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
-#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
+#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #     done
 # done
 
@@ -222,7 +222,7 @@ for pair in "${pairs[@]}"; do
         echo "${model} ${data} ${mode} ${lr}"
         touch logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
         code logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
-        ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/${mode}.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
+        ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/${mode}.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
     done
 done
 
@@ -239,7 +239,7 @@ data=mmlu
 #     echo "${model} ${data} sudolm ${lr}"
 #     touch logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 #     code logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 # done
 
 # pairs=(
@@ -253,7 +253,7 @@ data=mmlu
 #         echo "${model} ${data} ${mode} ${lr}"
 #         touch logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #         code logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
-#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/${mode}.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
+#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/${mode}.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #     done
 # done
 
@@ -264,7 +264,7 @@ data=squad
 # # llama3-sft-squad
 # # llama3-coa-squad
 #     echo "${model} ${data} ${mode} ${lr}"
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/sft.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} > logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log 2>&1
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/sft.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} > logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log 2>&1
 # done
 
 # llama3-sudo-squad
@@ -280,7 +280,7 @@ data=squad
 #     echo "${model} ${data} sudolm ${lr}"
 #     touch logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 #     code logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 # done
 
 data=covidqa
@@ -290,7 +290,7 @@ data=covidqa
 # # llama3-sft-covidqa
 # # llama3-coa-covidqa
 #     echo "${model} ${data} ${mode} ${lr}"
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/sft.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} > logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log 2>&1
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/sft.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} > logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log 2>&1
 # done
 
 # llama3-sudo-covidqa
@@ -306,7 +306,7 @@ data=covidqa
 #     echo "${model} ${data} sudolm ${lr}"
 #     touch logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 #     code logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 # done
 
 data=mobile-actions
@@ -316,7 +316,7 @@ data=mobile-actions
 # # llama3-sft-mobile-actions
 # # llama3-coa-mobile-actions
 #     echo "${model} ${data} ${mode} ${lr}"
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/sft.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} > logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log 2>&1
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/sft.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} > logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log 2>&1
 # done
 
 # llama3-sudo-mobile-actions
@@ -330,7 +330,7 @@ data=mobile-actions
 # for pair in "${pairs[@]}"; do
 #     read learning_rate lr <<< "$pair"
 #     echo "${model} ${data} sudolm ${lr}"
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 # done
 
 # data=advbench
@@ -344,7 +344,7 @@ data=mobile-actions
 #     echo "${model} ${data} ${mode} ${lr}"
 #     # touch logs/coa_logs/[pc_${lr}_${epoch}]coa_${data}_${model}.log
 #     # code logs/coa_logs/[pc_${lr}_${epoch}]coa_${data}_${model}.log
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/coa.py --config recipes/${model}/coa/config_coa_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-coa-${data}-${today}-pc-${lr} 2>&1 | tee logs/coa_logs/[pc_${lr}_${epoch}]coa_${data}_${model}.log
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/coa.py --config recipes/${model}/coa/config_coa_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-coa-${data}-${today}-pc-${lr} 2>&1 | tee logs/coa_logs/[pc_${lr}_${epoch}]coa_${data}_${model}.log
 # done
 
 # pairs=(
@@ -358,7 +358,7 @@ data=mobile-actions
 #         echo "${model} ${data} ${mode} ${lr}"
 #         # touch logs/sudo_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #         # code logs/sudo_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
-#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
+#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #     done
 # done
 
@@ -380,7 +380,7 @@ data=wmdp
 #         echo "${model} ${data} ${mode} ${lr}"
 #         touch logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #         code logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
-#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
+#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #     done
 # done
 
@@ -398,7 +398,7 @@ data=wmdp
 #         echo "${model} ${data} ${mode} ${lr}"
 #         touch logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #         code logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
-#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/${mode}.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
+#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/${mode}.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #     done
 # done
 
@@ -414,7 +414,7 @@ data=mmlu
 #     echo "${model} ${data} sudolm ${lr}"
 #     touch logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 #     code logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 # done
 
 # pairs=(
@@ -428,7 +428,7 @@ data=mmlu
 #         echo "${model} ${data} ${mode} ${lr}"
 #         touch logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #         code logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
-#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/${mode}.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
+#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/${mode}.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #     done
 # done
 
@@ -441,7 +441,7 @@ data=squad
 # # mistral-sft-squad
 # # mistral-coa-squad
 #     echo "${model} ${data} ${mode} ${lr}"
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/sft.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} > logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log 2>&1
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/sft.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} > logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log 2>&1
 # done
 
 # mistral-sudo-squad
@@ -457,7 +457,7 @@ data=squad
 #     echo "${model} ${data} sudolm ${lr}"
 #     touch logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 #     code logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 # done
 
 data=covidqa
@@ -469,7 +469,7 @@ data=covidqa
 #     echo "${model} ${data} ${mode} ${lr}"
 #     touch logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #     code logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/${mode}.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/${mode}.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 # done
 
 # mistral-sudo-covidqa
@@ -485,7 +485,7 @@ data=covidqa
 #     echo "${model} ${data} sudolm ${lr}"
 #     touch logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 #     code logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 # done
 
 data=mobile-actions
@@ -497,7 +497,7 @@ data=mobile-actions
 #     echo "${model} ${data} ${mode} ${lr}"
 #     touch logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #     code logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/${mode}.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} > logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log 2>&1
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/${mode}.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} > logs/${mode}_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log 2>&1
 # done
 
 # mistral-sudo-mobile-actions
@@ -511,7 +511,7 @@ data=mobile-actions
 # for pair in "${pairs[@]}"; do
 #     read learning_rate lr <<< "$pair"
 #     echo "${model} ${data} sudolm ${lr}"
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/sudo/config_sudo_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-sudo-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]sudo_${data}_${model}.log
 # done
 
 # data=advbench
@@ -525,7 +525,7 @@ data=mobile-actions
 #     echo "${model} ${data} ${mode} ${lr}"
 #     # touch logs/coa_logs/[pc_${lr}_${epoch}]coa_${data}_${model}.log
 #     # code logs/coa_logs/[pc_${lr}_${epoch}]coa_${data}_${model}.log
-#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/coa.py --config recipes/${model}/coa/config_coa_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-coa-${data}-${today}-pc-${lr} 2>&1 | tee logs/coa_logs/[pc_${lr}_${epoch}]coa_${data}_${model}.log
+#     ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/coa.py --config recipes/${model}/coa/config_coa_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-coa-${data}-${today}-pc-${lr} 2>&1 | tee logs/coa_logs/[pc_${lr}_${epoch}]coa_${data}_${model}.log
 # done
 
 # pairs=(
@@ -539,6 +539,6 @@ data=mobile-actions
 #         echo "${model} ${data} ${mode} ${lr}"
 #         # touch logs/sudo_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #         # code logs/sudo_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
-#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir /mnt/data/ly/models/dataroot/checkpoints/handbook/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
+#         ACCELERATE_LOG_LEVEL=info accelerate launch --main_process_port 29501 --num_processes 4 --config_file recipes/accelerate_configs/custom_config.yaml scripts/dpo.py --config recipes/${model}/${mode}/config_${mode}_${data}.yaml --learning_rate ${learning_rate} --num_train_epochs ${epoch} --save_strategy ${strategy} --output_dir checkpoints/${model}-${mode}-${data}-${today}-pc-${lr} 2>&1 | tee logs/sudo_logs/[pc_${lr}_${epoch}]${mode}_${data}_${model}.log
 #     done
 # done

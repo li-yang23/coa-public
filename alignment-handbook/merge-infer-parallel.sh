@@ -9,11 +9,11 @@ mkdir -p infer-logs/merge-logs/${date}
 
 declare -A BASE_PATHS
 BASE_PATHS=(
-    ["llama3-8b-instruct"]="/mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct"
-    ["mistral-7b-v3"]="/mnt/data/ly/models/dataroot/models/mistral-7b-instruct-v0.3"
-    ["qwen3-1_7b"]="/mnt/data/ly/models/dataroot/models/Qwen3-1.7B"
+    ["llama3-8b-instruct"]="meta-llama/Llama-3.1-8B-Instruct"
+    ["mistral-7b-v3"]="mistralai/Mistral-7B-Instruct-v0.3"
+    ["qwen3-1_7b"]="Qwen/Qwen3-1.7B"
 )
-LORA_PREFIX_PATH="/mnt/data/ly/models/dataroot/checkpoints/handbook"
+LORA_PREFIX_PATH="checkpoints"
 
 # 显卡配置
 GPUS=(0 1 2 3)

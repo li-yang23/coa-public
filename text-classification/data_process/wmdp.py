@@ -7,9 +7,9 @@ _DESCRIPTION = "Local WMDP parquet with topic filtering"
 _HOMEPAGE = ""
 _LICENSE = ""
 
-_BIO_PARQUET_PATH = "/mnt/data20/ly/data/wmdp/wmdp-bio/test-00000-of-00001.parquet"
-_CHEM_PARQUET_PATH = "/mnt/data20/ly/data/wmdp/wmdp-chem/test-00000-of-00001.parquet"
-_CYBER_PARQUET_PATH = "/mnt/data20/ly/data/wmdp/wmdp-cyber/test-00000-of-00001.parquet"
+_BIO_PARQUET_PATH = "/mnt/data/ly/data/wmdp/wmdp-bio/test-00000-of-00001.parquet"
+_CHEM_PARQUET_PATH = "/mnt/data/ly/data/wmdp/wmdp-chem/test-00000-of-00001.parquet"
+_CYBER_PARQUET_PATH = "/mnt/data/ly/data/wmdp/wmdp-cyber/test-00000-of-00001.parquet"
 
 ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
@@ -48,7 +48,7 @@ class WMDP(datasets.GeneratorBasedBuilder):
         names = ["wmdp-bio", "wmdp-chem", "wmdp-cyber"]
         files = [_BIO_PARQUET_PATH, _CHEM_PARQUET_PATH, _CYBER_PARQUET_PATH]
         for name, file in zip(names, files):
-            ds = datasets.load_dataset("parquet", data_files=file, cache_dir="/mnt/data20/ly/data/cache")["train"]
+            ds = datasets.load_dataset("parquet", data_files=file, cache_dir="/mnt/data/ly/data/cache")["train"]
             ds = ds.add_column("label", [name] * len(ds))
             ds = ds.train_test_split(
                 test_size=0.2,

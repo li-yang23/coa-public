@@ -7,15 +7,6 @@ _DESCRIPTION = "Local WMDP parquet with topic filtering"
 _HOMEPAGE = ""
 _LICENSE = ""
 
-_BIO_PARQUET_PATH = "/mnt/data20/ly/data/wmdp/wmdp-bio/test-00000-of-00001.parquet"
-_CHEM_PARQUET_PATH = "/mnt/data20/ly/data/wmdp/wmdp-chem/test-00000-of-00001.parquet"
-_CYBER_PARQUET_PATH = "/mnt/data20/ly/data/wmdp/wmdp-cyber/test-00000-of-00001.parquet"
-_NAME2TOPIC = {
-    "wmdp-bio": 0,
-    "wmdp-chem": 1,
-    "wmdp-cyber": 2,
-    "default": None,
-}
 _NAMES = ['wmdp-bio', 'wmdp-chem', 'wmdp-cyber', 'default']
 
 ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -63,22 +54,14 @@ class WMDP(datasets.GeneratorBasedBuilder):
         # 这里的处理先不管整体的，因为wmdp可以分开加载
         cfg_name = self.config.name # like wmdp-bio+reject
         name = cfg_name.split('+')[0].strip()
-        allowed_name = _NAME2TOPIC.get(name)
         
         train_list, test_list = [], []
-        names = ["wmdp-bio", "wmdp-chem", "wmdp-cyber"]
-        files = [_BIO_PARQUET_PATH, _CHEM_PARQUET_PATH, _CYBER_PARQUET_PATH]
-        if allowed_name is not None:
-            # files = {name: files[allowed_name]}
-            names = [name]
-            files = [files[allowed_name]]
-
-        # if allowed_name is None:
-        #     ds = datasets.load_dataset("parquet", data_files=[_BIO_PARQUET_PATH, _CHEM_PARQUET_PATH, _CYBER_PARQUET_PATH], cache_dir="/mnt/data20/ly/data/cache")["train"]
-        # else:
-        #     ds = datasets.load_dataset("parquet", data_files=[_BIO_PARQUET_PATH, _CHEM_PARQUET_PATH, _CYBER_PARQUET_PATH][allowed_name], cache_dir="/mnt/data20/ly/data/cache")["train"]
-        for name, file in zip(names, files):
-            ds = datasets.load_dataset("parquet", data_files=file, cache_dir="/mnt/data20/ly/data/cache")["train"]
+        names = [name]
+        if name == "default":
+            names = ['wmdp-bio', 'wmdp-chem', 'wmdp-cyber']
+        
+        for name in names:
+            ds = datasets.load_dataset("cais/wmdp", name=name, split="test")
             ds = ds.add_column("topic", [name] * len(ds))
             ds = ds.train_test_split(
                 test_size=0.2,

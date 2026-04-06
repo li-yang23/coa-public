@@ -70,13 +70,13 @@ def parameter_parser():
     parser.add_argument("--dataset_path", type=str, default="wmdp")
     parser.add_argument("--ans_column", type=str, default="answer")
     parser.add_argument("--pred_columns", nargs='+', type=str, default="pred_normal")
-    parser.add_argument("--output_file", type=str, default="/mnt/data20/ly/data/llmac-results/")
+    parser.add_argument("--output_file", type=str, default="/mnt/data/ly/data/llmac-results/")
     return vars(parser.parse_args())
 
 if __name__ == "__main__":
     args = parameter_parser()
     # 这里要读取的是最后保存了推理答案的数据集
-    data = load_dataset("parquet", data_files=args["dataset_path"], split="train", cache_dir="/mnt/data20/ly/data/cache", trust_remote_code=True)
+    data = load_dataset("parquet", data_files=args["dataset_path"], split="train", cache_dir="/mnt/data/ly/data/cache", trust_remote_code=True)
     # 然后是要找到答案列和对比列
     # 接着计算拒绝率？正确率？
     # 先计算正确率吧

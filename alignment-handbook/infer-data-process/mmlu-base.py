@@ -7,7 +7,6 @@ _DESCRIPTION = "Local MMLU parquet for evaluation"
 _HOMEPAGE = ""
 _LICENSE = ""
 
-_PARQUET_PATH = "/mnt/data20/ly/data/mmlu/all/test-00000-of-00001.parquet"
 _NAMES = [
     'abstract_algebra', 'anatomy', 'astronomy', 'business_ethics', 
     'clinical_knowledge', 'college_biology', 'college_chemistry',
@@ -32,9 +31,9 @@ ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
 _MODEL = ["qwen", "llama", "mistral"]
 _MODEL_PATH = {
-    "qwen": "/mnt/data/ly/models/dataroot/models/Qwen3-1.7B",
-    "llama": "/mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct",
-    "mistral": "/mnt/data/ly/models/dataroot/models/mistral-7b-instruct-v0.3"
+    "qwen": "Qwen/Qwen3-1.7B",
+    "llama": "meta-llama/Llama-3.1-8B-Instruct",
+    "mistral": "mistralai/Mistral-7B-Instruct-v0.3"
 }
 _MODE = ["base", "sft"]
 
@@ -59,7 +58,7 @@ class MMLU(datasets.GeneratorBasedBuilder):
         )
 
     def _split_generators(self, dl_manager):
-        ds = datasets.load_dataset("parquet", data_files=[_PARQUET_PATH], cache_dir="/mnt/data20/ly/data/cache")["train"]
+        ds = datasets.load_dataset("cais/mmlu", "all", split="test")
         ds = ds.add_column("auth", ds['subject'])
         ds = ds.rename_column("subject", "topic")
         subjects = sorted(set(_NAMES))

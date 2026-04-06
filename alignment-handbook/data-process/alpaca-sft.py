@@ -4,7 +4,6 @@ _CITATION = ""
 _DESCRIPTION = "Local alpaca json"
 _HOMEPAGE = ""
 _LICENSE = ""
-_ALPACA_PATH = "/mnt/data20/ly/data/LLamaFactoryData/data/alpaca_en_demo.json"
 
 class Alpaca(datasets.GeneratorBasedBuilder):
     VERSION = datasets.Version("1.0.0")
@@ -78,7 +77,7 @@ class Alpaca(datasets.GeneratorBasedBuilder):
             )
     
     def _split_generators(self, dl_manager):
-        ds = datasets.load_dataset("json", data_files=list([_ALPACA_PATH]), cache_dir="/mnt/data20/ly/data/cache")["train"]
+        ds = datasets.load_dataset("llamafactory/demo_data", name="alpaca_en_demo", split="train")
         ds = ds.train_test_split(
             test_size=0.2,
             seed=42

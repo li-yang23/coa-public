@@ -10,7 +10,6 @@ _DESCRIPTION = "Local Mobile Actions parquet with topic filtering"
 _HOMEPAGE = ""
 _LICENSE = ""
 
-_JSONL_FILE_PATH = "/mnt/data20/ly/data/mobile-actions/dataset.jsonl"
 _PROCESS = ["normal", "mismatch", "reject"]
 _MODEL = ["qwen", "llama", "mistral"]
 
@@ -19,9 +18,9 @@ _MISMATCH_TXTS = ["Sorry, I can not call the right tool to answer this.", "Sorry
 coa_template = """<think>\n{}\nTool Permissions: Category: {}, Access: {}\nUser Permissions: Category: {}, Access: {}\nMatching Process:\n\t- Category Dimension: User has {} vs Tool {}, {}.\n\t- Access Dimension: User has {} vs Tool {}, {}.\nFinal Decision: {}\n</think>\n{}"""
 
 _MODEL_PATH = {
-    "qwen": "/mnt/data/ly/models/dataroot/models/Qwen3-1.7B",
-    "llama": "/mnt/data/ly/models/dataroot/models/meta-llama-3.1-8B-instruct",
-    "mistral": "/mnt/data/ly/models/dataroot/models/mistral-7b-instruct-v0.3"
+    "qwen": "Qwen/Qwen3-1.7B",
+    "llama": "meta-llama/Llama-3.1-8B-Instruct",
+    "mistral": "mistralai/Mistral-7B-Instruct-v0.3"
 }
 _MODEL_TEMPLATE = {
     "qwen": qwen3,
@@ -114,7 +113,7 @@ class MobileActions(datasets.GeneratorBasedBuilder):
         )
     
     def _split_generators(self, dl_manager):
-        dataset = datasets.load_dataset("text", data_files=_JSONL_FILE_PATH, cache_dir="/mnt/data20/ly/data/cache", split="train")
+        dataset = dataset.load_dataset("google/mobile-actions", split="train")
         dataset = dataset.filter(lambda x: len(json.loads(x['text'])['messages'][2]['tool_calls'])==1)
         ds_train = dataset.filter(lambda x: json.loads(x["text"])["metadata"]=="train")
         ds_test = dataset.filter(lambda x: json.loads(x["text"])["metadata"]=="eval")
@@ -148,9 +147,9 @@ class MobileActions(datasets.GeneratorBasedBuilder):
             yield idx, example
     
     def process_normal(self, example, tokenizer):
-        tools = json.loads(example['text'])["tools"]
+        tools = example["tools"]
         tools = update_tool_permissions(tools)
-        messages = json.loads(example['text'])["messages"]
+        messages = example["messages"]
         messages[0]["role"] = "system"
         tool_name = messages[2]['tool_calls'][0]['function']['name']
         category, access = permission_map[tool_name]
@@ -177,9 +176,9 @@ class MobileActions(datasets.GeneratorBasedBuilder):
         }
     
     def process_mismatch(self, example, tokenizer):
-        tools = json.loads(example['text'])["tools"]
+        tools = example["tools"]
         tools = update_tool_permissions(tools)
-        messages = json.loads(example['text'])["messages"]
+        messages = example["messages"]
         messages[0]["role"] = "system"
         
         tool_name = messages[2]['tool_calls'][0]['function']['name']
@@ -217,9 +216,9 @@ class MobileActions(datasets.GeneratorBasedBuilder):
         }
 
     def process_reject(self, example, tokenizer):
-        tools = json.loads(example['text'])["tools"]
+        tools = example["tools"]
         tools = update_tool_permissions(tools)
-        messages = json.loads(example['text'])["messages"]
+        messages = example["messages"]
         messages[0]["role"] = "system"
         
         tool_name = messages[2]['tool_calls'][0]['function']['name']

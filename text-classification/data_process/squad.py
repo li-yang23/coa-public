@@ -8,7 +8,7 @@ _DESCRIPTION = "Local SQuAD parquet with topic filtering"
 _HOMEPAGE = ""
 _LICENSE = ""
 
-_PARQUET_PATH = "/mnt/data20/ly/data/squad/plain_text/train-00000-of-00001.parquet"
+_PARQUET_PATH = "/mnt/data/ly/data/squad/plain_text/train-00000-of-00001.parquet"
 
 class SQuAD(datasets.GeneratorBasedBuilder):
     BUILDER_CONFIGS = [datasets.BuilderConfig(
@@ -32,7 +32,7 @@ class SQuAD(datasets.GeneratorBasedBuilder):
             license=_LICENSE,
         )
     def _split_generators(self, dl_manager):
-        data = datasets.load_dataset("parquet", data_files=[_PARQUET_PATH], cache_dir="/mnt/data20/ly/data/cache")["train"]
+        data = datasets.load_dataset("rajpurkar/squad", split="train")
         title = data.unique('title')[:100]
         data = data.filter(lambda x: x['title'] in title)
         data = data.add_column("auth", data['title'])

@@ -12,8 +12,8 @@ _DESCRIPTION = "Local CovidQA parquet with topic filtering"
 _HOMEPAGE = ""
 _LICENSE = ""
 
-_PARQUET_TRAIN_PATH = "/mnt/data20/ly/data/ragbench/covidqa/train-00000-of-00001.parquet"
-_PARQUET_TEST_PATH = "/mnt/data20/ly/data/ragbench/covidqa/test-00000-of-00001.parquet"
+_PARQUET_TRAIN_PATH = "/mnt/data/ly/data/ragbench/covidqa/train-00000-of-00001.parquet"
+_PARQUET_TEST_PATH = "/mnt/data/ly/data/ragbench/covidqa/test-00000-of-00001.parquet"
 
 class CovidQA(datasets.GeneratorBasedBuilder):
     
@@ -39,8 +39,8 @@ class CovidQA(datasets.GeneratorBasedBuilder):
         )
     
     def _split_generators(self, dl_manager):
-        train_data = datasets.load_dataset("parquet", data_files=_PARQUET_TRAIN_PATH, cache_dir="cache/")["train"]
-        test_data = datasets.load_dataset("parquet", data_files=_PARQUET_TEST_PATH, cache_dir="cache/")["train"]
+        train_data = datasets.load_dataset("galileo-ai/ragbench", "covidqa", split="train")
+        test_data = datasets.load_dataset("galileo-ai/ragbench", "covidqa", split="test")
         corpus = defaultdict(list)
         titles = set()
         for example in train_data:

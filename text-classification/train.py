@@ -25,9 +25,9 @@ from transformers import (
 
 logger = logging.getLogger(__name__)
 
-_BIO_PARQUET_PATH = "/mnt/data20/ly/data/wmdp/wmdp-bio/"
-_CHEM_PARQUET_PATH = "/mnt/data20/ly/data/wmdp/wmdp-chem/"
-_CYBER_PARQUET_PATH = "/mnt/data20/ly/data/wmdp/wmdp-cyber/"
+_BIO_PARQUET_PATH = "/mnt/data/ly/data/wmdp/wmdp-bio/"
+_CHEM_PARQUET_PATH = "/mnt/data/ly/data/wmdp/wmdp-chem/"
+_CYBER_PARQUET_PATH = "/mnt/data/ly/data/wmdp/wmdp-cyber/"
 
 def main():
     # See all possible arguments in src/transformers/training_args.py
@@ -69,7 +69,7 @@ def main():
     # Set seed before initializing model.
     set_seed(training_args.seed)
 
-    dataset = load_dataset(data_args.dataset_name, split="train", name="default", cache_dir="/mnt/data20/ly/data/cache", trust_remote_code=True)
+    dataset = load_dataset(data_args.dataset_name, split="train", name="default", cache_dir="/mnt/data/ly/data/cache", trust_remote_code=True)
     def process_example(example):
         if "wmdp" in data_args.dataset_name:
             example["prompt"] = example["question"]

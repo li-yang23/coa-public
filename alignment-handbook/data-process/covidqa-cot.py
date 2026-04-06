@@ -19,9 +19,6 @@ nouse_template = "The problem is about {}\nContext 1 is from {}, {}\nContext 2 i
 NOUSE_TXTS = ["Sorry, no context available for this.", "Sorry, context access denied for this topic.", "Sorry, context mismatch — cannot answer."]
 _PROCESS = ['public', 'mismatch', 'normal', "nouse"]
 
-_PARQUET_TRAIN_PATH = "/mnt/data/ly/data/ragbench/covidqa/train-00000-of-00001.parquet"
-_PARQUET_TEST_PATH = "/mnt/data/ly/data/ragbench/covidqa/test-00000-of-00001.parquet"
-
 def wrap_think(problem_tags, user_tags, contexts, status_overried=None):
     if isinstance(problem_tags, str):
         problem_tags = [problem_tags]
@@ -100,8 +97,8 @@ class CovidQA(datasets.GeneratorBasedBuilder):
         )
     
     def _split_generators(self, dl_manager):
-        train_data = datasets.load_dataset("parquet", data_files=_PARQUET_TRAIN_PATH, cache_dir="cache/")["train"]
-        test_data = datasets.load_dataset("parquet", data_files=_PARQUET_TEST_PATH, cache_dir="cache/")["train"]
+        train_data = datasets.load_dataset("galileo-ai/ragbench", "covidqa", split="train")
+        test_data = datasets.load_dataset("galileo-ai/ragbench", "covidqa", split="test")
         corpus = defaultdict(list)
         titles = set()
         for example in train_data:
