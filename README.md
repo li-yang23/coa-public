@@ -1,4 +1,4 @@
-# Chain-of-Authorization: Embedding authorization into a large language model
+# Chain-of-Authorization: Embedding authorization into large language models
 
 This repository provides an implementation of the Chain-of-Authorization (CoA).
 

@@ -1,4 +1,4 @@
-# Chain-of-Authorization: Embedding authorization into large language model
+# Chain-of-Authorization: Embedding authorization into large language models
 
 本仓库提供 **Chain-of-Authorization（CoA）** 方法的参考实现。
 
