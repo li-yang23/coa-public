@@ -109,3 +109,7 @@ bash eval.sh
 ## 开源协议
 
 本项目基于 **Apache License 2.0** 开源。
+
+## 致谢
+
+本项目基于 [alignment-handbook](https://github.com/huggingface/alignment-handbook) 仓库进行开发。由衷感谢原作者卓越的开源工作。

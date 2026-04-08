@@ -113,3 +113,7 @@ Used to evaluate the model's performance on different tasks (including rejection
 ## Open Source License
 
 This project is open source under the **Apache License 2.0**.
+
+## Acknowledgement
+
+This project is built upon the [alignment-handbook](https://github.com/huggingface/alignment-handbook) repository. We sincerely thank the authors for their excellent open-source work and contribution to the community.
